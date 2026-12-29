@@ -1,0 +1,136 @@
+import type { SearchResultItem } from '@/lib/types'
+import { createCitationPattern, resolveCitation } from '@/lib/utils/citation'
+
+// Pure helpers, safe for the browser. The judge call lives in ./index.ts.
+
+export type Verdict =
+  | 'supported'
+  | 'partial'
+  | 'unsupported'
+  | 'uncited'
+  | 'unchecked'
+
+export type CitationRef = { id: string; num: number }
+
+export type Claim = {
+  text: string
+  /** Offset in the answer just past the sentence and its citations. */
+  end: number
+  citations: CitationRef[]
+}
+
+export type ClaimInput = {
+  text: string
+  sources: Pick<SearchResultItem, 'title' | 'url' | 'content'>[]
+}
+
+const MIN_WORDS = 4
+export const MAX_CLAIMS = 40
+export const MAX_SOURCE_CHARS = 1200
+
+function cleanMarkdown(text: string): string {
+  return text
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/[*_`~]/g, '')
+    .replace(/^\s*(?:[-+>]|\d+[.)])\s+/, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+function pushSentences(
+  claims: Claim[],
+  piece: string,
+  pieceOffset: number
+): Claim | undefined {
+  // A sentence ends at . ! or ? followed by whitespace, so 3.5 and URLs stay whole.
+  const sentencePattern = /[\s\S]+?(?:[.!?](?=\s|$)|$)/g
+  let last: Claim | undefined
+  for (const match of piece.matchAll(sentencePattern)) {
+    const text = cleanMarkdown(match[0])
+    if (text.split(' ').length < MIN_WORDS) continue
+    last = {
+      text,
+      end: pieceOffset + (match.index ?? 0) + match[0].trimEnd().length,
+      citations: []
+    }
+    claims.push(last)
+  }
+  return last
+}
+
+/**
+ * Split an answer into sentences, each with the citations placed after it.
+ * Pass text through normalizeCiteTags first; offsets refer to the text given.
+ */
+export function extractClaims(content: string): Claim[] {
+  const claims: Claim[] = []
+  let offset = 0
+  let inFence = false
+
+  for (const line of content.split('\n')) {
+    const lineOffset = offset
+    offset += line.length + 1
+    const trimmed = line.trim()
+    if (trimmed.startsWith('```')) {
+      inFence = !inFence
+      continue
+    }
+    if (inFence || !trimmed || /^(#|\||<)/.test(trimmed)) continue
+
+    let cursor = 0
+    let lastInLine: Claim | undefined
+    for (const match of line.matchAll(createCitationPattern())) {
+      const index = match.index ?? 0
+      const between = line.slice(cursor, index)
+      if (between.trim()) {
+        lastInLine = pushSentences(claims, between, lineOffset + cursor)
+      }
+      if (lastInLine) {
+        lastInLine.citations.push({ id: match[2], num: Number(match[1]) })
+        lastInLine.end = lineOffset + index + match[0].length
+      }
+      cursor = index + match[0].length
+    }
+    const rest = line.slice(cursor)
+    if (rest.trim()) pushSentences(claims, rest, lineOffset + cursor)
+  }
+
+  return claims.slice(0, MAX_CLAIMS)
+}
+
+/** Attach the cited source text to each claim. */
+export function claimsToInputs(
+  claims: Claim[],
+  citationMaps: Record<string, Record<number, SearchResultItem>>
+): ClaimInput[] {
+  return claims.map(claim => {
+    const seen = new Set<string>()
+    const sources: ClaimInput['sources'] = []
+    for (const ref of claim.citations) {
+      const source = resolveCitation(citationMaps, ref.id, ref.num)
+      if (!source || seen.has(source.url)) continue
+      seen.add(source.url)
+      sources.push({
+        title: source.title,
+        url: source.url,
+        content: source.content
+      })
+    }
+    return { text: claim.text, sources }
+  })
+}
+
+export function summarizeVerdicts(verdicts: Verdict[]) {
+  const count = (v: Verdict) => verdicts.filter(x => x === v).length
+  const supported = count('supported')
+  const checked = verdicts.filter(v => v !== 'unchecked').length
+  return {
+    total: verdicts.length,
+    supported,
+    partial: count('partial'),
+    unsupported: count('unsupported'),
+    uncited: count('uncited'),
+    /** Share of all sentences fully backed by the source they cite. */
+    supportedRate: checked ? supported / checked : 0
+  }
+}

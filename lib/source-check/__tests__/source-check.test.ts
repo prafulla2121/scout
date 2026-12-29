@@ -51,6 +51,24 @@ describe('extractClaims', () => {
     expect(inputs[3].sources).toEqual([])
   })
 
+  it.each([
+    ['[S1 S2]'],
+    ['[label S1, label S2]'],
+    ['[---](#S1) [---](#S2)'],
+    ['[12](#S1, #2)']
+  ])('reads drifted citation style %s', tag => {
+    const [claim] = extractClaims(
+      normalizeCiteTags(`Canberra is the capital city here. ${tag}`)
+    )
+    expect(claim.citations.map(c => c.id)).toEqual(['S1', 'S2'])
+  })
+
+  it('leaves ordinary brackets alone', () => {
+    expect(normalizeCiteTags('see [note] and [S1](https://x.test)')).toBe(
+      'see [note] and [S1](https://x.test)'
+    )
+  })
+
   it('reads Gemini-style [cite: S1, S2] tags', () => {
     const [claim] = extractClaims(
       normalizeCiteTags('Canberra is the capital city here [cite: S1, S2].')

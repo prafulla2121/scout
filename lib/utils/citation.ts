@@ -45,16 +45,32 @@ export function createCitationPattern(): RegExp {
 }
 
 /**
- * Gemini sometimes falls back to its native "[cite: S2, S4]" tag instead of
- * the requested [1](#S2) links. Rewrite those so they render and get checked.
+ * Models sometimes drift from the requested [1](#S2) links into their own
+ * styles: Gemini's "[cite: S2, S4]", bare "[S2 S6]" or "[label S2]", or a link
+ * with junk text like "[---](#S3)" or several targets "[1](#S1, #S4)". Rewrite those so they render and get
+ * checked. Only S-number labels are touched, so ordinary brackets survive.
  */
 export function normalizeCiteTags(content: string): string {
-  return content.replace(/\[cite:\s*([^\]]+)\]/gi, (match, labels: string) => {
-    const parts = labels.split(',').map(label => label.trim())
-    return parts.every(isCitationLabel)
-      ? parts.map(label => `[1](#${label})`).join(' ')
-      : match
-  })
+  return content
+    .replace(
+      /\[(?:cite:\s*)?((?:label\s+)?S\d+(?:[,\s]+(?:label\s+)?S\d+)*)\](?!\()/gi,
+      (_match, labels: string) =>
+        labels
+          .replace(/label\s+/gi, '')
+          .split(/[,\s]+/)
+          .filter(Boolean)
+          .map(label => `[1](#${label.toUpperCase()})`)
+          .join(' ')
+    )
+    .replace(/\[[-–—.*•]*\]\(#(S\d+)\)/g, '[1](#$1)')
+    .replace(
+      /\[\d+\]\(#(S\d+(?:,\s*#?S?\d+)+)\)/g,
+      (_match, labels: string) =>
+        labels
+          .split(',')
+          .map(label => `[1](#S${label.replace(/[#\sS]/g, '')})`)
+          .join(' ')
+    )
 }
 
 export function isDerivedLabel(label: string): boolean {

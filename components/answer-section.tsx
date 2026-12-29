@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 
 import { UseChatHelpers } from '@ai-sdk/react'
@@ -22,6 +22,7 @@ import type {
   UIMessageMetadata,
   UITools
 } from '@/lib/types/ai'
+import { normalizeCiteTags } from '@/lib/utils/citation'
 
 import { useLibrary } from './library/library-context'
 import { Button } from './ui/button'
@@ -36,6 +37,13 @@ import {
 import { CollapsibleMessage } from './collapsible-message'
 import { MarkdownMessage } from './message'
 import { MessageActions } from './message-actions'
+import {
+  citedSources,
+  SourceCheckSummary,
+  useSourceCheck,
+  withBadges
+} from './source-check'
+import { SourceOrbit } from './source-orbit'
 import { SpecMessageContext } from './spec-block'
 
 export type AnswerSectionProps = {
@@ -74,7 +82,17 @@ export function AnswerSection({
   libraryAvailable = true,
   onQuoteContext
 }: AnswerSectionProps) {
-  const displayContent = stripSourceContextBlocks(content)
+  const displayContent = normalizeCiteTags(stripSourceContextBlocks(content))
+  const answerDone = showActions && status !== 'streaming' && status !== 'submitted'
+  const check = useSourceCheck(displayContent, citationMaps, answerDone)
+  const orbitSources = useMemo(
+    () => citedSources(check.claims, citationMaps, check.verdicts),
+    [check.claims, citationMaps, check.verdicts]
+  )
+  const renderedContent =
+    check.status === 'done'
+      ? withBadges(displayContent, check.claims, check.verdicts)
+      : displayContent
   const contentRef = useRef<HTMLDivElement>(null)
   const [selection, setSelection] = useState<{
     text: string
@@ -277,6 +295,13 @@ export function AnswerSection({
     >
       {displayContent && (
         <div className="flex flex-col gap-1">
+          {answerDone && orbitSources.length > 0 && (
+            <SourceOrbit
+              sources={orbitSources}
+              className="mb-2 max-w-[220px] sm:max-w-[260px] mx-auto w-full"
+              caption={`${orbitSources.length} cited ${orbitSources.length === 1 ? 'source' : 'sources'}`}
+            />
+          )}
           <div
             ref={contentRef}
             onMouseUp={updateSelection}
@@ -284,7 +309,7 @@ export function AnswerSection({
           >
             <SpecMessageContext.Provider value={messageId}>
               <MarkdownMessage
-                message={displayContent}
+                message={renderedContent}
                 citationMaps={citationMaps}
               />
             </SpecMessageContext.Provider>
@@ -324,6 +349,7 @@ export function AnswerSection({
                 )}
               </div>
             )}
+          <SourceCheckSummary status={check.status} verdicts={check.verdicts} />
           <MessageActions
             message={content} // Provide original message; copy path remaps citations
             messageId={messageId}

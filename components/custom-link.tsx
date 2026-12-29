@@ -1,10 +1,12 @@
 import { AnchorHTMLAttributes, DetailedHTMLProps } from 'react'
 
+import type { Verdict } from '@/lib/source-check/claims'
 import type { SearchResultItem } from '@/lib/types'
 import { encodeCitationUrl, isCitationLabel } from '@/lib/utils/citation'
 
 import { useCitation } from './citation-context'
 import { CitationLink } from './citation-link'
+import { BADGE_PREFIX, SourceCheckBadge } from './source-check'
 
 type CustomLinkProps = Omit<
   DetailedHTMLProps<AnchorHTMLAttributes<HTMLAnchorElement>, HTMLAnchorElement>,
@@ -18,6 +20,13 @@ export function Citing({
   ...props
 }: CustomLinkProps) {
   const { citationMaps } = useCitation()
+  if (href?.startsWith(BADGE_PREFIX)) {
+    return (
+      <SourceCheckBadge
+        verdict={href.slice(BADGE_PREFIX.length) as Verdict}
+      />
+    )
+  }
   const childrenText = children?.toString() || ''
   const isCitation = isCitationLabel(childrenText)
 

@@ -238,12 +238,8 @@ describe('fetch-models', () => {
     vi.stubGlobal('fetch', fetchMock)
 
     const models = await fetchModels.fetchGoogleModels()
-    expect(models.map(model => model.id)).toEqual([
-      'gemini-10-pro',
-      'gemini-2.5-pro',
-      'gemini-3.8-flash',
-      'gemini-4-argon'
-    ])
+    // Scout keeps only the Flash family, which Gemini's free tier serves.
+    expect(models.map(model => model.id)).toEqual(['gemini-3.8-flash'])
   })
 
   it('adds think provider options for ollama thinking models', async () => {

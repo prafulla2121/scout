@@ -2,7 +2,6 @@ import { after } from 'next/server'
 
 import { z } from 'zod'
 
-import { langfuseSpanProcessor } from '@/instrumentation'
 import {
   type LabeledSource,
   searchSources,
@@ -14,6 +13,8 @@ import {
   getClientIp
 } from '@/lib/rate-limit/guest-limit'
 import { isTracingEnabled } from '@/lib/utils/telemetry'
+
+import { langfuseSpanProcessor } from '@/instrumentation'
 
 export const maxDuration = 120
 

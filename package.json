@@ -1,5 +1,5 @@
 {
-  "name": "morphic",
+  "name": "scout",
   "version": "1.12.0",
   "private": true,
   "license": "Apache-2.0",
@@ -19,7 +19,8 @@
     "eval:draft-edits": "bun run evals/run-draft-edits.ts",
     "eval:related-questions": "bun run evals/run-related-questions.ts",
     "eval:source-cards": "bun run evals/run-source-cards.ts",
-    "eval:space-instructions": "bun run evals/run-space-instructions.ts"
+    "eval:space-instructions": "bun run evals/run-space-instructions.ts",
+    "eval:source-check": "bun run evals/run-source-check.ts"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.87",

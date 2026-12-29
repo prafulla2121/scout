@@ -2,16 +2,16 @@ import type { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Morphic',
-    short_name: 'Morphic',
+    name: 'Scout',
+    short_name: 'Scout',
     description:
-      'A fully open-source AI-powered answer engine with a generative UI.',
+      'An answer engine that checks every sentence against its sources.',
     start_url: '/',
     display: 'standalone',
     // Black, like the mark: the app launches without a white flash in the
     // dark theme.
-    background_color: '#000000',
-    theme_color: '#000000',
+    background_color: '#0f151c',
+    theme_color: '#0f151c',
     icons: [
       // The mark as is, its circle with transparent margins, for where the
       // icon is shown whole.

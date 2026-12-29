@@ -2,28 +2,19 @@
 
 import Link from 'next/link'
 
-import {
-  IconBrandDiscord as SiDiscord,
-  IconBrandGithub as SiGithub,
-  IconBrandX as SiX
-} from '@tabler/icons-react'
+import { IconBrandGithub as SiGithub } from '@tabler/icons-react'
 
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 
 const externalLinks = [
   {
-    name: 'X',
-    href: 'https://x.com/morphic_ai',
-    icon: <SiX className="size-4" />
+    name: 'Scout on GitHub',
+    href: 'https://github.com/prafulla2121/scout',
+    icon: <SiGithub className="size-4" />
   },
   {
-    name: 'Discord',
-    href: 'https://discord.gg/zRxaseCuGq',
-    icon: <SiDiscord className="size-4" />
-  },
-  {
-    name: 'GitHub',
-    href: 'https://git.new/morphic',
+    name: 'Built on Morphic',
+    href: 'https://github.com/miurla/morphic',
     icon: <SiGithub className="size-4" />
   }
 ]

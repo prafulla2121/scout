@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter as FontSans } from 'next/font/google'
+import { Archivo } from 'next/font/google'
 import { cookies } from 'next/headers'
 
 import { Analytics } from '@vercel/analytics/next'
@@ -32,17 +32,19 @@ import { UsageBudgetProvider } from '@/components/usage-budget-provider'
 
 import './globals.css'
 
-const fontSans = FontSans({
+// One family in two widths: expanded for display, normal for reading.
+const archivo = Archivo({
   subsets: ['latin'],
-  variable: '--font-sans'
+  axes: ['wdth'],
+  variable: '--font-archivo'
 })
 
-const title = 'Morphic'
+const title = 'Scout'
 const description =
-  'A fully open-source AI-powered answer engine with a generative UI.'
+  'An answer engine that searches the web, cites its sources and checks every sentence against them.'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://morphic.sh'),
+  metadataBase: new URL('https://scout-prafulla.vercel.app'),
   title,
   description,
   openGraph: {
@@ -52,8 +54,7 @@ export const metadata: Metadata = {
   twitter: {
     title,
     description,
-    card: 'summary_large_image',
-    creator: '@miiura'
+    card: 'summary_large_image'
   }
 }
 
@@ -64,8 +65,8 @@ export const viewport: Viewport = {
   maximumScale: 1,
   // Match the address bar to the page background in either system theme.
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#fcfcfc' },
-    { media: '(prefers-color-scheme: dark)', color: '#000000' }
+    { media: '(prefers-color-scheme: light)', color: '#eef1f3' },
+    { media: '(prefers-color-scheme: dark)', color: '#0f151c' }
   ]
 }
 
@@ -119,16 +120,15 @@ export default async function RootLayout({
     : undefined
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={archivo.variable} suppressHydrationWarning>
       <body
         className={cn(
-          'fixed inset-0 flex flex-col font-sans antialiased overflow-hidden',
-          fontSans.variable
+          'fixed inset-0 flex flex-col font-sans antialiased overflow-hidden'
         )}
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme="dark"
           enableSystem
           disableTransitionOnChange
         >

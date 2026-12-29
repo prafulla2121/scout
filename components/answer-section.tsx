@@ -83,7 +83,8 @@ export function AnswerSection({
   onQuoteContext
 }: AnswerSectionProps) {
   const displayContent = normalizeCiteTags(stripSourceContextBlocks(content))
-  const answerDone = showActions && status !== 'streaming' && status !== 'submitted'
+  const answerDone =
+    showActions && status !== 'streaming' && status !== 'submitted'
   const check = useSourceCheck(displayContent, citationMaps, answerDone)
   const orbitSources = useMemo(
     () => citedSources(check.claims, citationMaps, check.verdicts),

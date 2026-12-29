@@ -57,7 +57,12 @@ export async function checkGuestLimit(
   ip: string,
   bucket = 'chat',
   limit = getGuestDailyLimit()
-): Promise<{ allowed: boolean; remaining: number; resetAt: number; limit: number }> {
+): Promise<{
+  allowed: boolean
+  remaining: number
+  resetAt: number
+  limit: number
+}> {
   const dateKey = new Date().toISOString().split('T')[0]
   const key = `rl:guest:${bucket}:${ip}:${dateKey}`
   try {

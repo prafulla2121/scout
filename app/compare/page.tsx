@@ -12,7 +12,10 @@ export const metadata: Metadata = {
 export default async function ComparePage() {
   const models = Object.values(await fetchAvailableModels())
     .flat()
-    .map(m => ({ value: `${m.providerId}:${m.id}`, label: `${m.provider}: ${m.name}` }))
+    .map(m => ({
+      value: `${m.providerId}:${m.id}`,
+      label: `${m.provider}: ${m.name}`
+    }))
 
   return <CompareClient models={models} />
 }

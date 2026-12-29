@@ -34,6 +34,7 @@ function pickDefaults(models: Option[]): [string, string] {
     models[0]?.value ??
     ''
   const second =
+    models.find(m => m.value === 'google:gemini-3.1-flash-lite')?.value ??
     models.find(m => m.value !== first && m.value.includes('lite'))?.value ??
     models.find(m => m.value !== first)?.value ??
     first
@@ -50,10 +51,9 @@ export function CompareClient({ models }: { models: Option[] }) {
   const [running, setRunning] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  const citationMaps = useMemo<Record<string, Record<number, SearchResultItem>>>(
-    () => Object.fromEntries(sources.map(s => [s.label, { 1: s }])),
-    [sources]
-  )
+  const citationMaps = useMemo<
+    Record<string, Record<number, SearchResultItem>>
+  >(() => Object.fromEntries(sources.map(s => [s.label, { 1: s }])), [sources])
 
   async function run(event: React.FormEvent) {
     event.preventDefault()
@@ -95,7 +95,11 @@ export function CompareClient({ models }: { models: Option[] }) {
           else if (e.type === 'delta')
             update(e.side, s => ({ ...s, text: s.text + e.text }))
           else if (e.type === 'done')
-            update(e.side, s => ({ ...s, ttftMs: e.ttftMs, totalMs: e.totalMs }))
+            update(e.side, s => ({
+              ...s,
+              ttftMs: e.ttftMs,
+              totalMs: e.totalMs
+            }))
           else if (e.side === null) setError(e.message)
           else update(e.side, s => ({ ...s, error: e.message }))
         }
@@ -183,7 +187,9 @@ export function CompareClient({ models }: { models: Option[] }) {
             {([0, 1] as const).map(i => (
               <AnswerColumn
                 key={i}
-                label={models.find(m => m.value === picked[i])?.label ?? picked[i]}
+                label={
+                  models.find(m => m.value === picked[i])?.label ?? picked[i]
+                }
                 side={sides[i]}
                 citationMaps={citationMaps}
               />

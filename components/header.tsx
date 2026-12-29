@@ -49,7 +49,6 @@ export const Header: React.FC<HeaderProps> = ({ user }) => {
           {user ? <UserMenu user={user} /> : <GuestMenu />}
         </nav>
       </header>
-
     </>
   )
 }

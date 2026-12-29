@@ -22,9 +22,7 @@ export function Citing({
   const { citationMaps } = useCitation()
   if (href?.startsWith(BADGE_PREFIX)) {
     return (
-      <SourceCheckBadge
-        verdict={href.slice(BADGE_PREFIX.length) as Verdict}
-      />
+      <SourceCheckBadge verdict={href.slice(BADGE_PREFIX.length) as Verdict} />
     )
   }
   const childrenText = children?.toString() || ''

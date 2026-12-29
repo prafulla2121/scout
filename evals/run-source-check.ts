@@ -52,12 +52,16 @@ function arg(name: string, fallback?: string) {
   return i > -1 ? process.argv[i + 1] : fallback
 }
 
-const model = arg('model', process.env.SCOUT_DEFAULT_MODEL || 'google:gemini-2.5-flash')!
+const model = arg(
+  'model',
+  process.env.SCOUT_DEFAULT_MODEL || 'google:gemini-2.5-flash'
+)!
 const judge = arg('judge', pickJudgeModel() ?? undefined)
 const limit = Number(arg('limit', String(questions.length)))
 const out = arg('out', 'evals/results/source-check.json')!
 
-if (!judge) throw new Error('No judge model: set a provider key or SOURCE_CHECK_MODEL')
+if (!judge)
+  throw new Error('No judge model: set a provider key or SOURCE_CHECK_MODEL')
 
 const rows: Row[] = existsSync(out) ? JSON.parse(readFileSync(out, 'utf8')) : []
 const done = new Set(rows.filter(r => r.model === model).map(r => r.id))
@@ -75,7 +79,11 @@ async function runOne(q: (typeof questions)[number]): Promise<Row> {
   const started = performance.now()
   let ttftMs = 0
   let text = ''
-  const result = streamSinglePassAnswer({ model, question: q.question, sources })
+  const result = streamSinglePassAnswer({
+    model,
+    question: q.question,
+    sources
+  })
   for await (const delta of result.textStream) {
     if (delta && !ttftMs) ttftMs = Math.round(performance.now() - started)
     text += delta
@@ -106,7 +114,9 @@ async function runOne(q: (typeof questions)[number]): Promise<Row> {
 const calibrationVerdicts = await judgeClaims(
   calibration.map(c => ({
     text: c.text,
-    sources: [{ title: 'Source', url: 'https://example.test', content: c.source }]
+    sources: [
+      { title: 'Source', url: 'https://example.test', content: c.source }
+    ]
   })),
   judge
 )
@@ -139,8 +149,11 @@ const all = summarizeVerdicts(mine.flatMap(r => r.verdicts))
 const checked = mine
   .flatMap(r => r.verdicts)
   .filter(v => v !== 'unchecked').length
-const cited = mine.flatMap(r => r.verdicts).filter(v => v !== 'uncited' && v !== 'unchecked')
-const pct = (n: number, d: number) => (d ? ((100 * n) / d).toFixed(1) + '%' : 'n/a')
+const cited = mine
+  .flatMap(r => r.verdicts)
+  .filter(v => v !== 'uncited' && v !== 'unchecked')
+const pct = (n: number, d: number) =>
+  d ? ((100 * n) / d).toFixed(1) + '%' : 'n/a'
 const ttfts = mine.map(r => r.ttftMs)
 
 console.log(`

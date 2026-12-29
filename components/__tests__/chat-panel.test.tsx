@@ -190,13 +190,17 @@ describe('ChatPanel', () => {
     expect(event.defaultPrevented).toBe(true)
     expect(onNewChat).toHaveBeenCalledOnce()
     expect(
-      screen.queryByRole('heading', { name: 'Ask the web. See what backs the answer.' })
+      screen.queryByRole('heading', {
+        name: 'Ask the web. See what backs the answer.'
+      })
     ).not.toBeInTheDocument()
     expect(screen.queryByTestId('suggestions')).not.toBeInTheDocument()
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
     view.rerender(<ChatPanel {...props} />)
     expect(
-      screen.getByRole('heading', { name: 'Ask the web. See what backs the answer.' })
+      screen.getByRole('heading', {
+        name: 'Ask the web. See what backs the answer.'
+      })
     ).toBeInTheDocument()
     expect(screen.getByTestId('suggestions')).toBeInTheDocument()
     expect(screen.getByRole('textbox')).toBeInTheDocument()

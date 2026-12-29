@@ -46,7 +46,10 @@ export async function POST(req: Request) {
       .map(m => `${m.providerId}:${m.id}`)
   )
   if (!models.every(m => offered.has(m))) {
-    return Response.json({ error: 'Pick models from the list.' }, { status: 400 })
+    return Response.json(
+      { error: 'Pick models from the list.' },
+      { status: 400 }
+    )
   }
 
   const limited = await checkAndEnforceGuestLimit(getClientIp(req))

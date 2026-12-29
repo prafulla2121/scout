@@ -422,7 +422,9 @@ describe('Chat client cache', () => {
       screen.getByRole('status', { name: 'Loading chat' })
     ).toBeInTheDocument()
     expect(
-      screen.queryByRole('heading', { name: 'Ask the web. See what backs the answer.' })
+      screen.queryByRole('heading', {
+        name: 'Ask the web. See what backs the answer.'
+      })
     ).not.toBeInTheDocument()
     expect(screen.getByTestId('full-chat')).not.toHaveClass('justify-center')
     await act(async () => {
@@ -430,11 +432,15 @@ describe('Chat client cache', () => {
     })
     expect(screen.getByRole('alert')).toHaveTextContent('Failed to load chat')
     expect(
-      screen.queryByRole('heading', { name: 'Ask the web. See what backs the answer.' })
+      screen.queryByRole('heading', {
+        name: 'Ask the web. See what backs the answer.'
+      })
     ).not.toBeInTheDocument()
     fireEvent.click(screen.getByText('New'))
     expect(
-      screen.getByRole('heading', { name: 'Ask the web. See what backs the answer.' })
+      screen.getByRole('heading', {
+        name: 'Ask the web. See what backs the answer.'
+      })
     ).toBeInTheDocument()
   })
 
@@ -443,7 +449,9 @@ describe('Chat client cache', () => {
     props => {
       render(<Chat {...props} />)
       expect(
-        screen.getByRole('heading', { name: 'Ask the web. See what backs the answer.' })
+        screen.getByRole('heading', {
+          name: 'Ask the web. See what backs the answer.'
+        })
       ).toBeInTheDocument()
       expect(
         screen.queryByRole('status', { name: 'Loading chat' })
@@ -730,7 +738,9 @@ describe('Chat client cache', () => {
     await waitFor(() =>
       expect(screen.queryByText(/hello/)).not.toBeInTheDocument()
     )
-    expect(screen.getByText('Ask the web. See what backs the answer.')).toBeInTheDocument()
+    expect(
+      screen.getByText('Ask the web. See what backs the answer.')
+    ).toBeInTheDocument()
     expect(chatStore.get(id)).toBeUndefined()
   })
 

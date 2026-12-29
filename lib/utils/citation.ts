@@ -63,13 +63,11 @@ export function normalizeCiteTags(content: string): string {
           .join(' ')
     )
     .replace(/\[[-–—.*•]*\]\(#(S\d+)\)/g, '[1](#$1)')
-    .replace(
-      /\[\d+\]\(#(S\d+(?:,\s*#?S?\d+)+)\)/g,
-      (_match, labels: string) =>
-        labels
-          .split(',')
-          .map(label => `[1](#S${label.replace(/[#\sS]/g, '')})`)
-          .join(' ')
+    .replace(/\[\d+\]\(#(S\d+(?:,\s*#?S?\d+)+)\)/g, (_match, labels: string) =>
+      labels
+        .split(',')
+        .map(label => `[1](#S${label.replace(/[#\sS]/g, '')})`)
+        .join(' ')
     )
 }
 
@@ -282,23 +280,26 @@ export function processCitations(
 
   // Replace [number](#toolCallId) with [domain](actual-url)
   // Also handle cases with spaces: [ number ]
-  return normalizeCiteTags(content).replace(createCitationPattern(), (_match, num, toolCallId) => {
-    const citationNum = parseInt(num, 10)
+  return normalizeCiteTags(content).replace(
+    createCitationPattern(),
+    (_match, num, toolCallId) => {
+      const citationNum = parseInt(num, 10)
 
-    // Validate citation number bounds
-    if (isNaN(citationNum) || citationNum < 1 || citationNum > 100) {
-      return '' // Return empty string for invalid citation numbers
+      // Validate citation number bounds
+      if (isNaN(citationNum) || citationNum < 1 || citationNum > 100) {
+        return '' // Return empty string for invalid citation numbers
+      }
+
+      const citation = resolveCitation(citationMaps, toolCallId, citationNum)
+      if (!citation || !isValidUrl(citation.url)) {
+        return '' // Return empty string for invalid citations
+      }
+
+      // Extract domain name from URL (removes TLD and subdomain)
+      const domainName = displayUrlName(citation.url)
+
+      // Encode URI to prevent injection attacks
+      return `[${domainName}](${encodeCitationUrl(citation.url)})`
     }
-
-    const citation = resolveCitation(citationMaps, toolCallId, citationNum)
-    if (!citation || !isValidUrl(citation.url)) {
-      return '' // Return empty string for invalid citations
-    }
-
-    // Extract domain name from URL (removes TLD and subdomain)
-    const domainName = displayUrlName(citation.url)
-
-    // Encode URI to prevent injection attacks
-    return `[${domainName}](${encodeCitationUrl(citation.url)})`
-  })
+  )
 }

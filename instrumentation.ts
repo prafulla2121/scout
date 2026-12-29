@@ -9,7 +9,8 @@ import { isTracingEnabled } from '@/lib/utils/telemetry'
 // serverless function exits
 export const langfuseSpanProcessor = new LangfuseSpanProcessor({
   // LANGFUSE_HOST is the older name some Langfuse projects still hand out.
-  baseUrl: process.env.LANGFUSE_BASE_URL || process.env.LANGFUSE_HOST || undefined
+  baseUrl:
+    process.env.LANGFUSE_BASE_URL || process.env.LANGFUSE_HOST || undefined
 })
 
 // registerTelemetry appends without deduping, so a second register() would

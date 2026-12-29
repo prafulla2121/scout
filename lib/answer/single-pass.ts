@@ -66,7 +66,10 @@ export function streamSinglePassAnswer({
     prompt: `Search results:\n${context}\n\nQuestion: ${question}`,
     maxRetries: 1,
     abortSignal,
-    telemetry: { isEnabled: isTracingEnabled(), functionId: 'single-pass-answer' }
+    telemetry: {
+      isEnabled: isTracingEnabled(),
+      functionId: 'single-pass-answer'
+    }
   })
 }
 

@@ -32,6 +32,7 @@ import {
 } from '@/lib/source-check'
 import { normalizeCiteTags } from '@/lib/utils/citation'
 
+import calibration from './datasets/judge-calibration.json'
 import questions from './datasets/scout-questions.json'
 
 type Row = {
@@ -99,6 +100,24 @@ async function runOne(q: (typeof questions)[number]): Promise<Row> {
     answer: text
   }
 }
+
+// Judge sanity check first: planted claims whose verdict is known. A judge
+// that cannot flag a wrong year makes every rate below meaningless.
+const calibrationVerdicts = await judgeClaims(
+  calibration.map(c => ({
+    text: c.text,
+    sources: [{ title: 'Source', url: 'https://example.test', content: c.source }]
+  })),
+  judge
+)
+const calibrationHits = calibration.filter(
+  (c, i) =>
+    (c.expect === 'supported') === (calibrationVerdicts[i] === 'supported')
+).length
+console.log(
+  `Judge calibration: ${calibrationHits}/${calibration.length} planted claims judged correctly`,
+  calibrationVerdicts
+)
 
 for (const q of questions.slice(0, limit)) {
   if (done.has(q.id)) continue

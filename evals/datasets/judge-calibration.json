@@ -1,0 +1,10 @@
+[
+  { "expect": "supported", "text": "The Eiffel Tower is about 330 metres tall.", "source": "The tower is 330 metres (1,083 ft) tall, about the same height as an 81-storey building, and the tallest structure in Paris." },
+  { "expect": "unsupported", "text": "The Eiffel Tower was completed in 1999.", "source": "Construction of the tower began in January 1887 and was completed on 31 March 1889, in time for the Exposition Universelle." },
+  { "expect": "supported", "text": "Canberra is the capital of Australia.", "source": "Canberra is the capital city of Australia, located in the Australian Capital Territory." },
+  { "expect": "unsupported", "text": "Sydney has been Australia's capital since 1913.", "source": "Canberra was selected as the site for the capital in 1908 as a compromise between rivals Sydney and Melbourne." },
+  { "expect": "supported", "text": "Water boils at 100 degrees Celsius at sea level.", "source": "At standard atmospheric pressure (sea level), pure water boils at 100 °C (212 °F)." },
+  { "expect": "unsupported", "text": "UPI was launched by the Reserve Bank of India in 2010.", "source": "Unified Payments Interface (UPI) was developed by the National Payments Corporation of India and launched in April 2016." },
+  { "expect": "unsupported", "text": "The James Webb Space Telescope orbits the Earth at 500 km.", "source": "JWST operates in a halo orbit around the Sun-Earth L2 point, about 1.5 million kilometres from Earth." },
+  { "expect": "supported", "text": "Chandrayaan-3 landed near the Moon's south pole in August 2023.", "source": "On 23 August 2023, Chandrayaan-3's Vikram lander touched down near the lunar south pole." }
+]

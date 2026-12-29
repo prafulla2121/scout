@@ -1,0 +1,541 @@
+[
+  {
+    "id": "jwst-orbit",
+    "topic": "space",
+    "model": "google:gemini-2.5-flash",
+    "judge": "google:gemini-3.1-flash-lite",
+    "ttftMs": 2223,
+    "totalMs": 5322,
+    "sources": 6,
+    "verdicts": [
+      "uncited",
+      "supported",
+      "supported"
+    ],
+    "answer": "The James Webb Space Telescope launched on December 25, 2021, and orbits the Sun at the second Lagrange point (L2). \n\n* **Launch Date:** December 25, 2021, on an Ariane 5 rocket from French Guiana [1](#S1) [1](#S2).\n* **Orbit Location:** A halo orbit around the Sun-Earth L2 Lagrange point, located approximately 1.5 million kilometers (1 million miles) away from Earth [1](#S1) [1](#S2) [1](#S5)."
+  },
+  {
+    "id": "chandrayaan-3",
+    "topic": "space",
+    "model": "google:gemini-2.5-flash",
+    "judge": "google:gemini-3.1-flash-lite",
+    "ttftMs": 4455,
+    "totalMs": 5114,
+    "sources": 6,
+    "verdicts": [
+      "supported",
+      "supported",
+      "supported",
+      "supported"
+    ],
+    "answer": "India's Chandrayaan-3 mission successfully soft-landed on the Moon on August 23, 2023 [1](#S1). \n\nKey achievements include:\n* Making India the fourth country to successfully soft-land on the Moon, following the USA, Russia, and China [1](#S1) [1](#S6).\n* Becoming the first nation to successfully land near the unexplored lunar south pole [1](#S2) [1](#S4).\n* Deploying the Pragyan rover, which traveled over 100 meters across the lunar surface to conduct scientific experiments, analyze soil composition, search for water ice, and transmit valuable data back to Earth [1](#S1) [1](#S4) [1](#S5)."
+  },
+  {
+    "id": "crispr",
+    "topic": "science",
+    "model": "google:gemini-2.5-flash",
+    "judge": "google:gemini-3.1-flash-lite",
+    "ttftMs": 4332,
+    "totalMs": 5162,
+    "sources": 6,
+    "verdicts": [
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported"
+    ],
+    "answer": "CRISPR-Cas9 gene editing works through a precise sequence of molecular steps that target, cut, and repair DNA [1](#S2) [1](#S4). \n\n* **Target Recognition:** A guide RNA (gRNA) is custom-designed to match a specific target DNA sequence [1](#S2) [1](#S3). The Cas9 protein and gRNA form a complex that scans the genome, locating a specific short DNA pattern called a PAM (Protospacer Adjacent Motif) sequence to initiate binding [1](#S3) [1](#S5).\n* **DNA Binding:** Once the PAM is recognized, the gRNA pairs with the complementary target DNA sequence through base pairing [1](#S2) [1](#S4). \n* **DNA Cleavage:** The Cas9 protein acts as molecular scissors, cutting both strands of the double helix to create a double-strand break at the target site [1](#S1) [1](#S3).\n* **Cellular Repair:** The cell detects the break as damage and uses its natural repair machinery to fix it [1](#S1) [1](#S2). Researchers exploit these repair pathways—either Non-Homologous End Joining (NHEJ) to disable a gene, or Homology-Directed Repair (HDR) using a DNA template to insert a new sequence [1](#S1)."
+  },
+  {
+    "id": "photosynthesis",
+    "topic": "science",
+    "model": "google:gemini-2.5-flash",
+    "judge": "google:gemini-3.1-flash-lite",
+    "ttftMs": 6731,
+    "totalMs": 7230,
+    "sources": 6,
+    "verdicts": [
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "partial",
+      "supported"
+    ],
+    "answer": "Photosynthesis consists of two main stages: light-dependent and light-independent reactions [[2](#S2)]. \n\n* **Light-Dependent Reactions:** These occur in the thylakoid membranes and require sunlight [[3](#S3), [6](#S6)]. They use light energy absorbed by chlorophyll to excite electrons, split water (photolysis) to release oxygen, and drive an electron transport chain that creates a proton gradient [[1](#S1), [2](#S2), [6](#S6)]. This process generates ATP, NADPH, and oxygen [[3](#S3)].\n* **Light-Independent Reactions (Calvin Cycle):** These occur in the stroma and do not directly require light [[3](#S3)]. They utilize the ATP and NADPH produced by the light-dependent reactions to fix carbon dioxide and incorporate it into organic molecules like glucose [[2](#S2), [3](#S3), [5](#S5)]. \n\nBoth stages take place within the chloroplasts to efficiently convert light energy into stored chemical energy [[6](#S6)]."
+  },
+  {
+    "id": "everest-height",
+    "topic": "geography",
+    "model": "google:gemini-2.5-flash",
+    "judge": "google:gemini-3.1-flash-lite",
+    "ttftMs": 2966,
+    "totalMs": 3219,
+    "sources": 6,
+    "verdicts": [
+      "supported",
+      "supported"
+    ],
+    "answer": "The officially measured height of Mount Everest is 8,848.86 meters (29,031.7 feet) above sea level [1](#S1) [6](#S6). \n\n* **Who measured it:** The height was established through a joint geodetic survey conducted by the governments of Nepal and China, and was officially announced in December 2020 [6](#S6)."
+  },
+  {
+    "id": "amazon-river",
+    "topic": "geography",
+    "model": "google:gemini-2.5-flash",
+    "judge": "google:gemini-3.1-flash-lite",
+    "ttftMs": 950,
+    "totalMs": 4881,
+    "sources": 6,
+    "verdicts": [
+      "supported",
+      "supported",
+      "supported",
+      "supported"
+    ],
+    "answer": "The question of whether the Amazon or the Nile is longer is an ongoing debate that depends on the measurement methodology and source used [1](#S1) [4](#S4). \n\n* **Traditional Measurements:** Most major references traditionally rank the Nile as the world's longest river at approximately 6,650 km (4,132 mi), compared to the Amazon at roughly 6,400 km (3,976 mi) [1](#S1). \n* **Alternative Measurements:** Newer studies and satellite data (such as a 2007 expedition) calculate the Amazon's length at approximately 6,992 km (4,345 mi) and the Nile at about 6,853 km (4,258 mi), which would make the Amazon the longer river [3](#S3) [4](#S4). \n* **Volume and Basin:** Beyond length, the Amazon discharges 74 times more water than the Nile, and its drainage basin is more than twice the size of the Nile's [1](#S1)."
+  },
+  {
+    "id": "upi",
+    "topic": "finance",
+    "model": "google:gemini-2.5-flash",
+    "judge": "google:gemini-3.1-flash-lite",
+    "ttftMs": 3272,
+    "totalMs": 3880,
+    "sources": 6,
+    "verdicts": [
+      "supported",
+      "supported",
+      "supported"
+    ],
+    "answer": "The Unified Payments Interface (UPI) in India is a real-time, bank-to-bank payment protocol and system built by the National Payments Corporation of India (NPCI) that allows users to transfer funds instantly between bank accounts 24/7/365. [1](#S2) [1](#S3) [1](#S4) [1](#S6)\n\n* UPI processes over 20 billion transactions per month, with specific periods seeing even higher numbers, such as 23.2 billion transactions processed in May 2026. [1](#S1) [1](#S2) [1](#S3) [1](#S4)\n* It accounts for approximately half of all global real-time payment volume. [1](#S1) [1](#S2) [1](#S3)"
+  },
+  {
+    "id": "repo-rate",
+    "topic": "finance",
+    "model": "google:gemini-2.5-flash",
+    "judge": "google:gemini-3.1-flash-lite",
+    "ttftMs": 4374,
+    "totalMs": 4955,
+    "sources": 6,
+    "verdicts": [
+      "supported",
+      "uncited",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported"
+    ],
+    "answer": "The repo rate is the rate at which the Reserve Bank of India (RBI) lends short-term funds to financial institutions and commercial banks. [1](#S1) [1](#S3) \n\nThe RBI uses the repo rate to manage inflation and control the money supply in the economy through the following mechanisms:\n\n* **Curbing Inflation:** When inflation is high, the RBI increases the repo rate, which makes borrowing more expensive for banks. [1](#S1) [2](#S2)\n* **Reducing Money Supply:** Banks pass these higher costs on to customers, discouraging borrowing and consumer spending while encouraging savings. [1](#S1) [2](#S2) [5](#S5) This reduced liquidity and slowed demand help cool inflationary pressures. [1](#S1) [2](#S2)\n* **Targeting Inflation Bands:** The RBI aims to keep inflation within a target band of 4% ± 2% (2% to 6%). [1](#S1) [3](#S3) If inflation exceeds this range, the repo rate is raised; if it falls below 2%, the rate may be cut to boost spending and investment. [1](#S1)"
+  },
+  {
+    "id": "index-funds",
+    "topic": "finance",
+    "model": "google:gemini-2.5-flash",
+    "judge": "google:gemini-3.1-flash-lite",
+    "ttftMs": 4947,
+    "totalMs": 5809,
+    "sources": 6,
+    "verdicts": [
+      "uncited",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported"
+    ],
+    "answer": "The main differences between index funds and actively managed mutual funds involve their management style, objectives, costs, and performance predictability:\n\n* **Management Style:** Index funds use a passive strategy, automatically replicating a market index or benchmark [1](#S1) [1](#S3) [1](#S5). Actively managed funds use professional managers and research teams to dynamically select and trade securities [1](#S1) [1](#S2) [1](#S6).\n* **Objective:** Index funds aim to match or replicate benchmark performance [1](#S1) [1](#S2) [1](#S3). Actively managed funds aim to outperform or beat the market benchmark [1](#S2) [1](#S3) [1](#S5).\n* **Costs:** Index funds feature low expense ratios, typically ranging from 0.03% to 0.20%, due to minimal trading and management [1](#S1) [1](#S4) [1](#S6). Actively managed funds have higher expense ratios, typically between 0.50% and 1.5% or more, because of research and active trading costs [1](#S1) [1](#S4) [1](#S6).\n* **Performance and Risk:** Index funds offer predictable returns aligned with market movements, carrying only market risk [1](#S1) [1](#S3). Actively managed funds have variable returns dependent on a manager's choices and skill, carrying both market risk and manager risk [1](#S1) [1](#S3)."
+  },
+  {
+    "id": "transformer",
+    "topic": "tech",
+    "model": "google:gemini-2.5-flash",
+    "judge": "google:gemini-3.1-flash-lite",
+    "ttftMs": 901,
+    "totalMs": 1516,
+    "sources": 6,
+    "verdicts": [
+      "supported",
+      "uncited",
+      "supported",
+      "supported",
+      "supported",
+      "supported"
+    ],
+    "answer": "The 2017 paper \"Attention Is All You Need\" solved the limitations of recurrent neural networks (RNNs) in natural language processing by introducing the Transformer architecture [1](#S1) [1](#S3). \n\nKey facts about the problems it solved:\n* **Sequential processing limitations:** Previous models read text token by token in order, preventing parallel training across positions and limiting scalability [1](#S1) [1](#S2) [1](#S3).\n* **Long-range dependencies:** In RNNs, information between distant words had to pass through every intermediate step, making distant relationships difficult and inefficient to learn [1](#S1) [1](#S6). \n\nBy replacing recurrence and convolution entirely with self-attention, the Transformer allowed all words in a sequence to be processed simultaneously in parallel [1](#S1) [1](#S4). This unlocked large-scale training efficiency, reduced costs, and improved performance for modern AI systems [1](#S2) [1](#S4)."
+  },
+  {
+    "id": "rag",
+    "topic": "tech",
+    "model": "google:gemini-2.5-flash",
+    "judge": "google:gemini-3.1-flash-lite",
+    "ttftMs": 3339,
+    "totalMs": 4014,
+    "sources": 6,
+    "verdicts": [
+      "supported",
+      "uncited",
+      "supported",
+      "supported",
+      "partial",
+      "partial"
+    ],
+    "answer": "Retrieval-Augmented Generation (RAG) is an AI pattern that fetches up-to-date, domain-specific, or proprietary data from an external knowledge base and supplies it to a Large Language Model (LLM) alongside a user query at generation time [1](#S1) [2](#S2) [6](#S6). \n\nLLM apps use RAG for several key reasons:\n* **Overcomes static training limits:** It brings LLMs into the present and gives them real-world awareness without requiring expensive model retraining or fine-tuning [1](#S1) [3](#S3) [4](#S4).\n* **Reduces hallucinations:** By grounding the model in concrete, retrieved text passages, it minimizes the likelihood of the LLM making up plausible-sounding answers [1](#S1) [3](#S3) [4](#S4).\n* **Bypasses context window limits:** It stores massive amounts of external documentation in a retrieval layer so the AI can reference thousands of documents without exceeding its token limits [2](#S2).\n* **Improves auditability and trust:** RAG allows applications to cite their data sources, enabling users to verify the information, which is especially critical in legal, financial, and healthcare settings [1](#S1) [3](#S3)."
+  },
+  {
+    "id": "http3",
+    "topic": "tech",
+    "model": "google:gemini-2.5-flash",
+    "judge": "google:gemini-3.1-flash-lite",
+    "ttftMs": 4518,
+    "totalMs": 5478,
+    "sources": 6,
+    "verdicts": [
+      "uncited",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported"
+    ],
+    "answer": "HTTP/3 is a major revision of the HTTP protocol that replaces the underlying transport layer to improve speed, security, and reliability. \n\nKey differences include:\n* **Transport Layer:** HTTP/2 runs over TCP, which guarantees in-order delivery and suffers from head-of-line blocking if a packet is lost [1](#S1) [3](#S3). HTTP/3 runs over QUIC (built on UDP), which uses independent streams to eliminate transport-level head-of-line blocking [3](#S3) [4](#S4).\n* **Connection Setup:** HTTP/2 requires separate TCP and TLS handshakes (taking 2–3 round trips) [3](#S3). HTTP/3 combines transport and cryptographic handshakes into a QUIC connection, enabling 1-RTT on the first visit and 0-RTT on subsequent visits [1](#S1) [3](#S3).\n* **Security:** TLS encryption is optional in HTTP/2, whereas TLS 1.3 is mandatory and built directly into the core design of HTTP/3's QUIC protocol [4](#S4) [5](#S5).\n* **Header Compression:** HTTP/2 uses HPACK, while HTTP/3 uses QPACK, which is specifically redesigned to handle out-of-order packet delivery [1](#S1).\n* **Network Performance:** HTTP/3 performs significantly better on mobile and unstable or high-latency networks compared to HTTP/2 [2](#S2) [3](#S3) [4](#S4)."
+  },
+  {
+    "id": "rust-memory",
+    "topic": "tech",
+    "model": "google:gemini-2.5-flash",
+    "judge": "google:gemini-3.1-flash-lite",
+    "ttftMs": 7731,
+    "totalMs": 8160,
+    "sources": 6,
+    "verdicts": [
+      "supported",
+      "uncited",
+      "supported",
+      "supported",
+      "supported",
+      "supported"
+    ],
+    "answer": "Rust guarantees memory safety without a garbage collector through a compile-time ownership model enforced by the borrow checker [1](#S1) [1](#S5) [1](#S6). \n\nKey facts:\n- **Ownership:** Every value has a single, exact owner. When the owner goes out of scope, the value is automatically and deterministically deallocated [1](#S2) [1](#S3).\n- **Borrowing:** Values can be accessed via references, adhering to a strict rule: you can have multiple read-only references or one write reference at a time, preventing data races [1](#S2) [1](#S4).\n- **Lifetimes:** The compiler tracks reference lifetimes to ensure that no reference outlives the data it points to [1](#S2).\n\nThese rules are checked entirely at compile time, eliminating runtime overhead, garbage collection pauses, and memory errors like use-after-frees and dangling pointers [1](#S1) [1](#S3) [1](#S4)."
+  },
+  {
+    "id": "postgres-vs-mysql",
+    "topic": "tech",
+    "model": "google:gemini-2.5-flash",
+    "judge": "google:gemini-3.1-flash-lite",
+    "ttftMs": 1059,
+    "totalMs": 6902,
+    "sources": 6,
+    "verdicts": [
+      "uncited",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported"
+    ],
+    "answer": "PostgreSQL and MySQL differ in several key areas, including database type, ACID compliance, data support, and replication:\n\n* **Database Type:** MySQL is a purely relational database management system, while PostgreSQL is an object-relational database management system [3](#S3).\n* **ACID Compliance:** PostgreSQL is fully and always ACID compliant, whereas MySQL is ACID compliant only when using specific storage engines like InnoDB and NDB [2](#S2) [3](#S3) [4](#S4).\n* **Data Types:** PostgreSQL supports advanced and additional data types—such as native UUID, network address types, arrays, XML, and geometric types—that MySQL does not support [2](#S2) [3](#S3) [5](#S5).\n* **Replication:** PostgreSQL offers synchronous and cascading replication, while MySQL relies on one-way asynchronous replication [2](#S2) [4](#S4).\n* **Extensibility & Features:** PostgreSQL is highly extensible and supports complex features like materialized views and stored procedures in multiple languages, whereas MySQL has more limited support for advanced features [1](#S1) [3](#S3) [6](#S6).\n* **Performance:** MySQL is generally faster with read-only commands and straightforward transactions, whereas PostgreSQL excels at executing complex queries [4](#S4) [6](#S6)."
+  },
+  {
+    "id": "independence",
+    "topic": "history",
+    "model": "google:gemini-2.5-flash",
+    "judge": "google:gemini-3.1-flash-lite",
+    "ttftMs": 1204,
+    "totalMs": 2476,
+    "sources": 6,
+    "verdicts": [
+      "supported",
+      "uncited",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported"
+    ],
+    "answer": "India gained independence in 1947 through a series of accelerated negotiations, political plans, and legislative actions that ended British rule and partitioned the region into two dominions [1](#S1) [2](#S2) [5](#S5). \n\nKey events leading to independence include:\n* **Attlee’s Announcement (February 1947):** The British government announced its intent to withdraw and transfer power, which accelerated negotiations amid mounting unrest [2](#S2). \n* **The Mountbatten Plan (June 3, 1947):** Viceroy Lord Louis Mountbatten advanced the timeline to August 1947 and outlined the partition of British India into India and Pakistan [2](#S2) [3](#S3) [5](#S5).\n* **Boundary Commissions (July 1947):** Sir Cyril Radcliffe was tasked with demarcating the borders between the new nations [2](#S2).\n* **The Indian Independence Act (July 1947):** The British Parliament passed this act, creating the two independent dominions of India and Pakistan and formalizing the end of the British Raj [1](#S1).\n* **Transfer of Power (August 14–15, 1947):** Sovereignty was transferred, ending British rule with Pakistan celebrating on August 14 and India following on August 15 [2](#S2)."
+  },
+  {
+    "id": "berlin-wall",
+    "topic": "history",
+    "model": "google:gemini-2.5-flash",
+    "judge": "google:gemini-3.1-flash-lite",
+    "ttftMs": 1004,
+    "totalMs": 2000,
+    "sources": 6,
+    "verdicts": [
+      "supported",
+      "supported",
+      "uncited",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "partial",
+      "supported",
+      "supported"
+    ],
+    "answer": "The Berlin Wall fell on November 9, 1989 [1](#S1), due to a combination of long-term structural pressures, mass protests, shifting Soviet policies, and a miscommunicated announcement regarding travel regulations [1](#S1) [2](#S2). \n\nKey facts driving its fall include:\n* **Mass Public Protests:** East Germans organized massive peaceful demonstrations demanding democratic reforms, political changes, and greater freedom to travel [1](#S1) [2](#S2).\n* **Soviet Reforms and Non-Interference:** Soviet leader Mikhail Gorbachev introduced policies like *glasnost* (openness) and *perestroika* (restructuring) [2](#S2) [5](#S5). Crucially, he refused to use Soviet military force or tanks to prop up Eastern European communist governments [1](#S1) [4](#S4).\n* **Failing Economy and Open Borders:** East Germany's communist economic model was failing [1](#S1), and neighboring countries like Hungary and Czechoslovakia began opening their borders, allowing East Germans to flee to the West [1](#S1).\n* **The Accidental Announcement:** During a press conference, East German official Günter Schabowski mistakenly announced that new travel restrictions allowing free travel to the West were effective immediately [3](#S3) [6](#S6). This triggered a massive, spontaneous crowd of citizens to gather at border checkpoints, forcing guards to open the wall [1](#S1) [2](#S2)."
+  },
+  {
+    "id": "printing-press",
+    "topic": "history",
+    "model": "google:gemini-2.5-flash",
+    "judge": "google:gemini-3.1-flash-lite",
+    "ttftMs": 3104,
+    "totalMs": 3536,
+    "sources": 6,
+    "verdicts": [
+      "supported",
+      "uncited",
+      "supported",
+      "supported",
+      "supported",
+      "supported"
+    ],
+    "answer": "Johannes Gutenberg’s movable-type printing press revolutionized Europe by making books mass-producible, affordable, and widely available to the general public rather than just the elite [1](#S1) [1](#S2) [1](#S6). \n\nKey changes in Europe included:\n* **Spread of Literacy and Education:** The abundance of affordable books incentivized people to learn to read, leading to a rise in literacy rates and an informed populace [1](#S1) [1](#S2) [1](#S6).\n* **Dissemination of Knowledge:** Ideas, scientific discoveries, and Renaissance concepts spread rapidly across trade networks and European cities [1](#S2) [1](#S4).\n* **Religious Transformation:** Printing scriptures in vernacular languages allowed believers to interpret religious texts personally, fueling the Reformation [1](#S3) [1](#S5).\n* **Economic and Cultural Growth:** The printing industry created new jobs in papermaking and bookselling, while the standardization of typefaces helped shape vernacular languages and national identities [1](#S6)."
+  },
+  {
+    "id": "vitamin-d",
+    "topic": "health",
+    "model": "google:gemini-2.5-flash",
+    "judge": "google:gemini-3.1-flash-lite",
+    "ttftMs": 7386,
+    "totalMs": 8062,
+    "sources": 6,
+    "verdicts": [
+      "supported",
+      "uncited",
+      "supported",
+      "supported",
+      "supported",
+      "supported"
+    ],
+    "answer": "Vitamin D functions similarly to a hormone, regulating various bodily processes such as calcium and phosphate balance, bone mineralization, muscle function, nerve transmissions, and immune defenses [1](#S2) [1](#S4) [1](#S5). \n\nKey sources of vitamin D include:\n* **Sunlight:** The body naturally produces vitamin D3 in the skin when exposed to ultraviolet (UV) light [1](#S2) [1](#S3) [1](#S5).\n* **Natural Foods:** Fatty fish (like salmon, mackerel, and tuna), cod liver oil, egg yolks, beef liver, cheese, and UV-exposed mushrooms [1](#S1) [1](#S3) [1](#S6).\n* **Fortified Foods:** Milk, dairy alternatives, orange juice, cereals, yogurt, and margarine [1](#S3).\n* **Supplements:** Targeted dietary supplements, particularly in the preferred D3 form [1](#S2) [1](#S3)."
+  },
+  {
+    "id": "sleep-adults",
+    "topic": "health",
+    "model": "google:gemini-2.5-flash",
+    "judge": "google:gemini-3.1-flash-lite",
+    "ttftMs": 5689,
+    "totalMs": 6240,
+    "sources": 6,
+    "verdicts": [
+      "supported",
+      "uncited",
+      "supported",
+      "supported",
+      "supported",
+      "supported"
+    ],
+    "answer": "Most healthy adults need between 7 and 9 hours of sleep per night for optimal health, cognitive function, and physical recovery [1](#S1). \n\nKey guidelines by age group include:\n* **Ages 18 to 60:** At least 7 hours per night, with 7 to 9 hours being the general sweet spot [2](#S2) [3](#S3).\n* **Ages 61 to 64:** 7 to 9 hours per night [3](#S3).\n* **Ages 65 and older:** 7 to 8 hours per night [3](#S3).\n\nRegularly getting fewer than 7 hours of sleep is associated with adverse health consequences, such as weakened immunity, weight gain, and a higher risk of chronic conditions like heart disease and diabetes [1](#S1) [1](#S6)."
+  },
+  {
+    "id": "type2-diabetes",
+    "topic": "health",
+    "model": "google:gemini-2.5-flash",
+    "judge": "google:gemini-3.1-flash-lite",
+    "ttftMs": 1204,
+    "totalMs": 1986,
+    "sources": 6,
+    "verdicts": [
+      "uncited",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported"
+    ],
+    "answer": "The main risk factors for type 2 diabetes include:\n\n* **Excess weight and obesity:** Being overweight or obese—particularly carrying fat in the belly or abdominal area—is the single strongest and most significant risk factor [1](#S1) [2](#S2) [5](#S5).\n* **Physical inactivity:** A sedentary lifestyle and a lack of physical activity contribute heavily to the disease [3](#S3) [6](#S6).\n* **Insulin resistance and metabolic issues:** Conditions like insulin resistance, impaired glucose tolerance, high blood pressure, and abnormal blood lipid levels (high triglycerides and low HDL cholesterol) raise the risk [1](#S1) [2](#S2) [3](#S3).\n* **Unhealthy diet:** Diets high in refined sugars and fats are major contributors [3](#S3).\n* **Family history and age:** Having a parent or sibling with type 2 diabetes increases susceptibility, and risk goes up with age, primarily after 35 [1](#S1). \n* **Other lifestyle factors:** Smoking and excessive alcohol consumption also elevate the likelihood of developing the condition [2](#S2)."
+  },
+  {
+    "id": "cricket-wc-2023",
+    "topic": "sports",
+    "model": "google:gemini-2.5-flash",
+    "judge": "google:gemini-3.1-flash-lite",
+    "ttftMs": 727,
+    "totalMs": 907,
+    "sources": 6,
+    "verdicts": [
+      "supported",
+      "supported",
+      "supported"
+    ],
+    "answer": "Australia won the 2023 ICC Men's Cricket World Cup by defeating host nation India in the final [1](#S1). \n\n* **Winner:** Australia (winning their record-extending sixth World Cup title) [1](#S1).\n* **Runner-up:** India [6](#S6).\n* **Final Match Result:** Australia won by 6 wickets after successfully chasing down India's target of 240 runs [1](#S1) [6](#S6)."
+  },
+  {
+    "id": "marathon-record",
+    "topic": "sports",
+    "model": "google:gemini-2.5-flash",
+    "judge": "google:gemini-3.1-flash-lite",
+    "ttftMs": 1094,
+    "totalMs": 1449,
+    "sources": 6,
+    "verdicts": [
+      "supported",
+      "supported",
+      "supported",
+      "supported"
+    ],
+    "answer": "The men's marathon world record is 1:59:30, set by Sabastian Sawe of Kenya [2](#S2). \n\nKey facts:\n* **Time:** 1:59:30 [2](#S2).\n* **Runner:** Sabastian Sawe (Kenya) [2](#S2).\n* **Location & Date:** London Marathon on April 26, 2026 [2](#S2).\n* **Ratification:** Ratified by World Athletics on July 23, 2026, marking the first official sub-two-hour marathon [2](#S2)."
+  },
+  {
+    "id": "solar-vs-wind",
+    "topic": "energy",
+    "model": "google:gemini-2.5-flash",
+    "judge": "google:gemini-3.1-flash-lite",
+    "ttftMs": 933,
+    "totalMs": 1903,
+    "sources": 6,
+    "verdicts": [
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "uncited",
+      "supported"
+    ],
+    "answer": "Solar and wind power are both competitive in cost, with global levelized costs frequently falling around $24 to $40 per megawatt-hour, though recent pricing and regional differences vary [1](#S2) [1](#S3). \n\n* **Levelized Costs:** Globally, onshore wind and fixed-axis solar have tied for some of the lowest generation costs at around $40 per megawatt-hour [1](#S2). Utility-scale solar (fixed tilt) ranges from $28 to $38 per megawatt-hour, while onshore wind ranges from $24 to $75 per megawatt-hour [1](#S3). \n* **Market Trends:** Wind currently commands a price premium over solar in certain regions; power purchase agreement prices averaged $83.79 per megawatt-hour for land-based wind compared to $61.40 for solar [1](#S6). \n* **System-Wide Costs:** Combining wind and solar reduces overall grid-storage costs. Worldwide median costs to meet 90 percent of demand drop from $105 per megawatt-hour with solar alone to $86 when wind is added [1](#S1)."
+  },
+  {
+    "id": "ev-battery",
+    "topic": "energy",
+    "model": "google:gemini-2.5-flash",
+    "judge": "google:gemini-3.1-flash-lite",
+    "ttftMs": 6989,
+    "totalMs": 7633,
+    "sources": 6,
+    "verdicts": [
+      "partial",
+      "uncited",
+      "supported",
+      "supported",
+      "supported",
+      "supported"
+    ],
+    "answer": "Electric car batteries typically last between 8 to 20 years, with many sources citing an average expectancy of 8 to 15 years [1](#S1) [1](#S3). \n\nKey facts about EV battery lifespan:\n* **Mileage:** They generally last between 100,000 and 200,000 miles before needing replacement [1](#S1) [1](#S2) [1](#S6).\n* **Warranties:** Manufacturers typically provide warranties for 8 years or 100,000 miles, with some extending up to 150,000 miles [1](#S1) [1](#S3) [1](#S6).\n* **Degradation:** Batteries slowly lose capacity over time, usually degrading at a rate of about 2% to 3% per year and retaining 70% to 80% capacity after a decade [1](#S1) [1](#S4).\n* **Influencing factors:** Lifespan can be affected by climate, driving habits, temperature management, and charging methods (such as frequent fast charging) [1](#S1) [1](#S2) [1](#S4)."
+  },
+  {
+    "id": "ozone",
+    "topic": "environment",
+    "model": "google:gemini-2.5-flash",
+    "judge": "google:gemini-3.1-flash-lite",
+    "ttftMs": 5850,
+    "totalMs": 6247,
+    "sources": 6,
+    "verdicts": [
+      "supported",
+      "uncited",
+      "supported",
+      "supported"
+    ],
+    "answer": "Yes, Earth's ozone layer is steadily recovering and rebuilding [1](#S1). \n\n**Key Reasons for Recovery:**\n* **The Montreal Protocol (1987):** This historic international agreement successfully phased out 99% of global ozone-depleting substances, such as chlorofluorocarbons (CFCs) [2](#S2) [3](#S3).\n* **Global Cooperation:** Coordinated worldwide efforts and science-based environmental policies have driven a clear, long-term decline in harmful chemicals in the atmosphere, shrinking ozone holes and strengthening ozone concentrations [1](#S1) [3](#S3)."
+  },
+  {
+    "id": "coral-bleaching",
+    "topic": "environment",
+    "model": "google:gemini-2.5-flash",
+    "judge": "google:gemini-3.1-flash-lite",
+    "ttftMs": 929,
+    "totalMs": 1709,
+    "sources": 6,
+    "verdicts": [
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported"
+    ],
+    "answer": "Coral bleaching is caused by environmental stressors—most notably rising ocean temperatures and climate change—that force corals to expel the symbiotic algae (zooxanthellae) living inside their tissues [1](#S1) [1](#S2) [1](#S4). \n\nKey triggers include:\n* **Temperature and Light:** Elevated seawater temperatures, often combined with intense sunlight or high solar irradiance, stress the coral and disrupt algae photosynthesis [1](#S1) [1](#S4) [1](#S5). Even a temperature rise of 1 to 2 degrees Fahrenheit above average can trigger bleaching [1](#S1) [1](#S3).\n* **Ocean Acidification:** Increased atmospheric carbon dioxide leads to higher acidity in seawater, which weakens corals and limits their ability to build and rebuild their calcareous skeletons [1](#S3) [1](#S4).\n* **Pollution and Runoff:** Coastal runoff introduces pollutants, harmful nutrients, chemicals, and increased sediment into reef waters [1](#S1) [1](#S4) [1](#S5).\n* **Other Chemical Exposure:** Specific substances such as sodium cyanide (used in fishing) and certain ingredients found in sunscreens can also induce bleaching [1](#S5)."
+  },
+  {
+    "id": "sourdough",
+    "topic": "how-to",
+    "model": "google:gemini-2.5-flash",
+    "judge": "google:gemini-3.1-flash-lite",
+    "ttftMs": 6070,
+    "totalMs": 6745,
+    "sources": 6,
+    "verdicts": [
+      "supported",
+      "supported",
+      "uncited",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported"
+    ],
+    "answer": "To make a sourdough starter from scratch, mix equal weights of flour (such as whole wheat or rye) and room-temperature water in a clean jar to form a thick batter [1](#S1) [2](#S2) [3](#S3) [6](#S6). Cover the jar loosely and keep it at a warm room temperature (around 70–78°F) [1](#S1) [2](#S2). \n\nMaintain the starter using these key steps:\n* **Feed Regularly:** Each day, discard a portion of the mixture (about half) and feed the remainder with fresh flour and water in a 1:1:1 ratio by weight [1](#S1) [2](#S2) [5](#S5). As it becomes more active around days 5–6, you may need to increase feedings to twice a day [3](#S4).\n* **Monitor Growth:** Look for bubbles, a pleasant sour or tangy aroma, and a predictable rise and fall pattern after feedings [3](#S3) [5](#S5) [6](#S6). \n* **Test for Readiness:** A strong starter typically takes at least 7 to 14 days to develop [1](#S1) [3](#S3) [5](#S5). You can test if it is ready by dropping a spoonful into water to see if it floats [3](#S3)."
+  },
+  {
+    "id": "passport-india",
+    "topic": "how-to",
+    "model": "google:gemini-2.5-flash",
+    "judge": "google:gemini-3.1-flash-lite",
+    "ttftMs": 6848,
+    "totalMs": 7264,
+    "sources": 6,
+    "verdicts": [
+      "uncited",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported"
+    ],
+    "answer": "To apply for a fresh Indian passport online, follow these steps:\n\n* **Register:** Visit the Passport Seva Portal and register as a new user by creating a login ID and password, then activate your account via the email link [1](#S4) [1](#S5).\n* **Fill the Form:** Log in to your account, click on \"Apply for Fresh Passport / Re-issue of Passport,\" and select the online form option [1](#S1) [1](#S4) [1](#S5). Provide your personal details, family information, address, emergency contact, and any previous passport details, then submit the form and note your Application Reference Number (ARN) [1](#S1) [1](#S4).\n* **Pay and Book Appointment:** Pay the required fees online using net banking, UPI, or a debit card, and book an appointment at your nearest Passport Seva Kendra (PSK) or Post Office Passport Seva Kendra (POPSK) [1](#S4) [1](#S6).\n* **Visit the PSK:** Attend your appointment carrying your appointment confirmation printout, the ARN, and original documents with self-attested photocopies for document verification, biometrics, and photographs [1](#S4)."
+  },
+  {
+    "id": "gdpr",
+    "topic": "law",
+    "model": "google:gemini-2.5-flash",
+    "judge": "google:gemini-3.1-flash-lite",
+    "ttftMs": 1073,
+    "totalMs": 1726,
+    "sources": 6,
+    "verdicts": [
+      "supported",
+      "uncited",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported"
+    ],
+    "answer": "The GDPR grants individuals eight fundamental rights regarding their personal data [1](#S3) [1](#S4). These rights include:\n\n* **Right to be informed:** Transparency regarding how personal data is collected and used [1](#S2) [1](#S3).\n* **Right of access:** The ability to request a copy of retained personal data and an explanation of how it is processed [1](#S2) [1](#S3).\n* **Right to rectification:** The right to correct or update inaccurate or incomplete data [1](#S1) [1](#S3).\n* **Right to erasure (Right to be forgotten):** The right to request the deletion or removal of personal data under specific conditions [1](#S1) [1](#S2) [1](#S3).\n* **Right to restrict processing:** The right to block, suppress, or limit the use of personal data under certain circumstances [1](#S2) [1](#S3) [1](#S5).\n* **Right to data portability:** The ability to receive and reuse personal data in a structured, machine-readable format for personal purposes [1](#S2) [1](#S3).\n* **Right to object:** The right to object to the use of personal data in specific situations, such as direct marketing or research [1](#S3) [1](#S4)."
+  },
+  {
+    "id": "dpdp-act",
+    "topic": "law",
+    "model": "google:gemini-2.5-flash",
+    "judge": "google:gemini-3.1-flash-lite",
+    "ttftMs": 4875,
+    "totalMs": 5687,
+    "sources": 6,
+    "verdicts": [
+      "supported",
+      "uncited",
+      "supported",
+      "supported",
+      "supported",
+      "partial"
+    ],
+    "answer": "India's Digital Personal Data Protection Act 2023 (DPDP Act) is the country's primary and comprehensive legislation governing the processing of digital personal data. [1](#S1) [2](#S2) [3](#S3)\n\nKey facts about the DPDP Act 2023 include:\n* **Enactment:** It received presidential assent on August 11, 2023, replacing the outdated Section 43A framework under the Information Technology Act 2000. [1](#S1) [3](#S3)\n* **Purpose:** It balances an individual's right to protect their personal data with the necessity for organizations to process information for lawful purposes. [2](#S2) [4](#S4)\n* **Scope and Applicability:** It applies to the processing of digital personal data within India, as well as extraterritorially to entities outside India that process personal data to offer goods or services to individuals in India. [1](#S1) [3](#S3)\n* **Framework:** The law regulates consent, legitimate uses (such as legal compliance and medical emergencies), data fiduciary responsibilities, and penalties for non-compliance up to Rs 250 crore. [1](#S1) [1](#S3) [4](#S4)"
+  }
+]

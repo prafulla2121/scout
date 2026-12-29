@@ -7,7 +7,10 @@ import { isTracingEnabled } from '@/lib/utils/telemetry'
 
 // Exported so request handlers can force-flush pending spans before the
 // serverless function exits
-export const langfuseSpanProcessor = new LangfuseSpanProcessor()
+export const langfuseSpanProcessor = new LangfuseSpanProcessor({
+  // LANGFUSE_HOST is the older name some Langfuse projects still hand out.
+  baseUrl: process.env.LANGFUSE_BASE_URL || process.env.LANGFUSE_HOST || undefined
+})
 
 // registerTelemetry appends without deduping, so a second register() would
 // double every span.
@@ -16,7 +19,8 @@ let telemetryRegistered = false
 export async function register() {
   registerOTel({
     serviceName: 'morphic-ai-search',
-    spanProcessors: [langfuseSpanProcessor]
+    // No Langfuse keys: register nothing, so tracing is a silent no-op.
+    spanProcessors: isTracingEnabled() ? [langfuseSpanProcessor] : []
   })
 
   // The AI SDK emits no spans until a telemetry integration is registered.

@@ -41,6 +41,8 @@ describe('instrumentation', () => {
 
   it('registers the Langfuse span processor with OTel', async () => {
     delete process.env.OLLAMA_BASE_URL
+    process.env.LANGFUSE_PUBLIC_KEY = 'pk-test'
+    process.env.LANGFUSE_SECRET_KEY = 'sk-test'
 
     await register()
 
@@ -53,6 +55,8 @@ describe('instrumentation', () => {
   it('registers the AI SDK telemetry integration once when tracing is enabled', async () => {
     delete process.env.OLLAMA_BASE_URL
     process.env.ENABLE_LANGFUSE_TRACING = 'true'
+    process.env.LANGFUSE_PUBLIC_KEY = 'pk-test'
+    process.env.LANGFUSE_SECRET_KEY = 'sk-test'
     vi.mocked(LangfuseVercelAiSdkIntegration).mockClear()
     vi.mocked(registerTelemetry).mockClear()
     vi.resetModules()
@@ -69,6 +73,8 @@ describe('instrumentation', () => {
   it('skips the telemetry integration when tracing is disabled', async () => {
     delete process.env.OLLAMA_BASE_URL
     delete process.env.ENABLE_LANGFUSE_TRACING
+    delete process.env.LANGFUSE_PUBLIC_KEY
+    delete process.env.LANGFUSE_SECRET_KEY
     vi.mocked(registerTelemetry).mockClear()
     vi.resetModules()
 

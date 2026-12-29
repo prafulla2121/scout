@@ -74,7 +74,7 @@ vi.mock('../chat-panel', () => ({
     return (
       <div>
         {!isHistoryPending && messages.length === 0 && (
-          <h1>What would you like to know?</h1>
+          <h1>Ask the web. See what backs the answer.</h1>
         )}
         <button disabled={disabled} onClick={() => append({ text: 'hello' })}>
           Send
@@ -422,7 +422,7 @@ describe('Chat client cache', () => {
       screen.getByRole('status', { name: 'Loading chat' })
     ).toBeInTheDocument()
     expect(
-      screen.queryByRole('heading', { name: 'What would you like to know?' })
+      screen.queryByRole('heading', { name: 'Ask the web. See what backs the answer.' })
     ).not.toBeInTheDocument()
     expect(screen.getByTestId('full-chat')).not.toHaveClass('justify-center')
     await act(async () => {
@@ -430,11 +430,11 @@ describe('Chat client cache', () => {
     })
     expect(screen.getByRole('alert')).toHaveTextContent('Failed to load chat')
     expect(
-      screen.queryByRole('heading', { name: 'What would you like to know?' })
+      screen.queryByRole('heading', { name: 'Ask the web. See what backs the answer.' })
     ).not.toBeInTheDocument()
     fireEvent.click(screen.getByText('New'))
     expect(
-      screen.getByRole('heading', { name: 'What would you like to know?' })
+      screen.getByRole('heading', { name: 'Ask the web. See what backs the answer.' })
     ).toBeInTheDocument()
   })
 
@@ -443,7 +443,7 @@ describe('Chat client cache', () => {
     props => {
       render(<Chat {...props} />)
       expect(
-        screen.getByRole('heading', { name: 'What would you like to know?' })
+        screen.getByRole('heading', { name: 'Ask the web. See what backs the answer.' })
       ).toBeInTheDocument()
       expect(
         screen.queryByRole('status', { name: 'Loading chat' })
@@ -730,7 +730,7 @@ describe('Chat client cache', () => {
     await waitFor(() =>
       expect(screen.queryByText(/hello/)).not.toBeInTheDocument()
     )
-    expect(screen.getByText('What would you like to know?')).toBeInTheDocument()
+    expect(screen.getByText('Ask the web. See what backs the answer.')).toBeInTheDocument()
     expect(chatStore.get(id)).toBeUndefined()
   })
 

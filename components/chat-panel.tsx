@@ -54,7 +54,6 @@ import { hasCoarsePointer } from '@/lib/utils/pointer'
 import { useArtifact } from './artifact/artifact-context'
 import { useLibrary } from './library/library-context'
 import { LibraryPickerDialog } from './library/library-picker-dialog'
-import { SpaceHomeLogo } from './spaces/space-home-logo'
 import { SpaceSettings } from './spaces/space-settings'
 import { useSpaces } from './spaces/spaces-provider'
 import { Button } from './ui/button'
@@ -73,6 +72,7 @@ import {
 import { ActionButtons } from './action-buttons'
 import { MessageNavigationDots } from './message-navigation-dots'
 import { ModelSelectorClient } from './model-selector-client'
+import { ScoutHero } from './scout-hero'
 import { SearchModeSelector } from './search-mode-selector'
 import { UploadedFileList } from './uploaded-file-list'
 
@@ -470,14 +470,8 @@ export function ChatPanel({
       )}
     >
       {messages.length === 0 && (
-        <div
-          className="mb-6 md:mb-10 flex flex-col items-center gap-2 md:gap-4"
-          {...hiddenBySettings}
-        >
-          <SpaceHomeLogo />
-          <h1 className="text-xl md:text-2xl font-medium text-foreground">
-            What would you like to know?
-          </h1>
+        <div className="mb-6 md:mb-10" {...hiddenBySettings}>
+          <ScoutHero />
         </div>
       )}
       {messages.length === 0 && <SpaceSettings />}

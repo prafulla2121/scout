@@ -19,7 +19,9 @@ const PROVIDER_LABELS: Record<string, string> = {
   google: 'Google',
   ollama: 'Ollama',
   gateway: 'Gateway',
-  'openai-compatible': 'OpenAI Compatible'
+  'openai-compatible': 'OpenAI Compatible',
+  groq: 'Groq',
+  openrouter: 'OpenRouter'
 }
 
 function buildProviderOptions(

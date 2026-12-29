@@ -30,6 +30,17 @@ const providers: Record<string, any> = {
   }),
   gateway: createGateway({
     apiKey: process.env.AI_GATEWAY_API_KEY
+  }),
+  // Scout: free-tier hosts, both speak the OpenAI chat shape.
+  groq: createOpenAICompatible({
+    name: 'groq',
+    apiKey: process.env.GROQ_API_KEY,
+    baseURL: 'https://api.groq.com/openai/v1'
+  }),
+  openrouter: createOpenAICompatible({
+    name: 'openrouter',
+    apiKey: process.env.OPENROUTER_API_KEY,
+    baseURL: 'https://openrouter.ai/api/v1'
   })
 }
 
@@ -84,6 +95,10 @@ export function isProviderEnabled(providerId: string): boolean {
       return !!process.env.AI_GATEWAY_API_KEY
     case 'ollama':
       return !!process.env.OLLAMA_BASE_URL
+    case 'groq':
+      return !!process.env.GROQ_API_KEY
+    case 'openrouter':
+      return !!process.env.OPENROUTER_API_KEY
     default:
       return false
   }

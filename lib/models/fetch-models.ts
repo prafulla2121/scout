@@ -31,7 +31,16 @@ const OPENAI_EXCLUDED_KEYWORDS = [
 const ANTHROPIC_ALLOWED_PATTERN =
   /^claude-(opus|sonnet|haiku|fable)-([4-9]|\d{2,})/
 const GOOGLE_ALLOWED_PATTERN = /^gemini-(2\.5|[3-9]|\d{2,})(?=[.-]|$)/
-const GOOGLE_EXCLUDED_KEYWORDS = ['image', 'live', 'native-audio', 'embedding']
+const GOOGLE_EXCLUDED_KEYWORDS = [
+  'image',
+  'live',
+  'native-audio',
+  'embedding',
+  'tts',
+  'transcribe',
+  'robotics',
+  'computer-use'
+]
 const OPENAI_COMPATIBLE_EXCLUDED_KEYWORDS = [
   'embed',
   'tts',
@@ -117,6 +126,11 @@ function passesGoogleFilters(id: string): boolean {
   }
 
   if (!GOOGLE_ALLOWED_PATTERN.test(id)) {
+    return false
+  }
+
+  // Scout is free-tier only: Gemini's free tier covers the Flash family.
+  if (!id.includes('flash')) {
     return false
   }
 
@@ -456,6 +470,63 @@ export async function fetchGatewayModels(): Promise<Model[]> {
   }
 }
 
+// Groq's free tier serves every model it lists; speech and guard models are
+// dropped because they cannot answer.
+const GROQ_EXCLUDED_KEYWORDS = ['whisper', 'tts', 'guard', 'orpheus', 'playai']
+
+export async function fetchGroqModels(): Promise<Model[]> {
+  if (!isProviderEnabled('groq')) return []
+  try {
+    const json = await fetchJson('https://api.groq.com/openai/v1/models', {
+      Authorization: `Bearer ${process.env.GROQ_API_KEY}`
+    })
+    const data: any[] = Array.isArray(json?.data) ? json.data : []
+    return data
+      .filter(
+        item =>
+          typeof item?.id === 'string' &&
+          item.active !== false &&
+          !GROQ_EXCLUDED_KEYWORDS.some(k => item.id.toLowerCase().includes(k))
+      )
+      .map(item => ({
+        id: item.id as string,
+        name: item.id as string,
+        provider: 'Groq',
+        providerId: 'groq'
+      }))
+  } catch (error) {
+    console.warn('[ModelFetch] Failed to fetch Groq models:', error)
+    return []
+  }
+}
+
+// OpenRouter's list is public. Only ":free" models that accept tools are kept,
+// because the researcher answers through tool calls.
+export async function fetchOpenRouterModels(): Promise<Model[]> {
+  if (!isProviderEnabled('openrouter')) return []
+  try {
+    const json = await fetchJson('https://openrouter.ai/api/v1/models', {})
+    const data: any[] = Array.isArray(json?.data) ? json.data : []
+    return data
+      .filter(
+        item =>
+          typeof item?.id === 'string' &&
+          item.id.endsWith(':free') &&
+          Array.isArray(item?.supported_parameters) &&
+          item.supported_parameters.includes('tools')
+      )
+      .map(item => ({
+        id: item.id as string,
+        name: String(item.name ?? item.id),
+        provider: 'OpenRouter',
+        providerId: 'openrouter'
+      }))
+  } catch (error) {
+    console.warn('[ModelFetch] Failed to fetch OpenRouter models:', error)
+    return []
+  }
+}
+
 export async function fetchAvailableModels(options?: {
   forceRefresh?: boolean
 }): Promise<ModelsByProvider> {
@@ -466,15 +537,25 @@ export async function fetchAvailableModels(options?: {
     return modelsCache.value
   }
 
-  const [openai, anthropic, google, openaiCompatible, ollama, gateway] =
-    await Promise.all([
-      fetchOpenAIModels(),
-      fetchAnthropicModels(),
-      fetchGoogleModels(),
-      fetchOpenAICompatibleModels(),
-      fetchOllamaModels(),
-      fetchGatewayModels()
-    ])
+  const [
+    openai,
+    anthropic,
+    google,
+    openaiCompatible,
+    ollama,
+    gateway,
+    groq,
+    openrouter
+  ] = await Promise.all([
+    fetchOpenAIModels(),
+    fetchAnthropicModels(),
+    fetchGoogleModels(),
+    fetchOpenAICompatibleModels(),
+    fetchOllamaModels(),
+    fetchGatewayModels(),
+    fetchGroqModels(),
+    fetchOpenRouterModels()
+  ])
 
   const grouped = groupByProvider(
     dedupeModels([
@@ -483,7 +564,9 @@ export async function fetchAvailableModels(options?: {
       ...google,
       ...openaiCompatible,
       ...ollama,
-      ...gateway
+      ...gateway,
+      ...groq,
+      ...openrouter
     ])
   )
 

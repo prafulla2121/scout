@@ -1,8 +1,14 @@
 import { Model } from '@/lib/types/models'
 
+// Scout runs on free tiers only. SCOUT_DEFAULT_MODEL ("provider:model") moves
+// the default when one model's free daily quota runs dry.
+const [providerId, id] = (
+  process.env.SCOUT_DEFAULT_MODEL || 'google:gemini-2.5-flash'
+).split(/:(.*)/)
+
 export const DEFAULT_MODEL: Model = {
-  id: 'gpt-5.4-mini',
-  name: 'GPT-5.4 mini',
-  provider: 'OpenAI',
-  providerId: 'openai'
+  id,
+  name: id,
+  provider: providerId === 'google' ? 'Google' : providerId,
+  providerId
 }

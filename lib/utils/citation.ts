@@ -44,6 +44,19 @@ export function createCitationPattern(): RegExp {
   return /\[\s*(\d+)\s*\]\(#([^\s()[\]]+)[)\]]/g
 }
 
+/**
+ * Gemini sometimes falls back to its native "[cite: S2, S4]" tag instead of
+ * the requested [1](#S2) links. Rewrite those so they render and get checked.
+ */
+export function normalizeCiteTags(content: string): string {
+  return content.replace(/\[cite:\s*([^\]]+)\]/gi, (match, labels: string) => {
+    const parts = labels.split(',').map(label => label.trim())
+    return parts.every(isCitationLabel)
+      ? parts.map(label => `[1](#${label})`).join(' ')
+      : match
+  })
+}
+
 export function isDerivedLabel(label: string): boolean {
   return DERIVED_LABEL_PATTERN.test(label)
 }
@@ -253,7 +266,7 @@ export function processCitations(
 
   // Replace [number](#toolCallId) with [domain](actual-url)
   // Also handle cases with spaces: [ number ]
-  return content.replace(createCitationPattern(), (_match, num, toolCallId) => {
+  return normalizeCiteTags(content).replace(createCitationPattern(), (_match, num, toolCallId) => {
     const citationNum = parseInt(num, 10)
 
     // Validate citation number bounds

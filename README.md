@@ -1,123 +1,187 @@
-<div align="center">
+# Scout
 
-# Morphic
+An AI answer engine that shows its work. Scout searches the web, answers with
+inline citations, and then checks every sentence against the source it cites,
+so you can see which parts of an answer the web actually backs.
 
-An AI-powered search engine with a generative UI.
+**Live:** https://scout-prafulla.vercel.app (free tier, no sign-in, 20 questions per day per IP)
 
-[![DeepWiki](https://img.shields.io/badge/DeepWiki-miurla%2Fmorphic-blue.svg?logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAyCAYAAAAnWDnqAAAAAXNSR0IArs4c6QAAA05JREFUaEPtmUtyEzEQhtWTQyQLHNak2AB7ZnyXZMEjXMGeK/AIi+QuHrMnbChYY7MIh8g01fJoopFb0uhhEqqcbWTp06/uv1saEDv4O3n3dV60RfP947Mm9/SQc0ICFQgzfc4CYZoTPAswgSJCCUJUnAAoRHOAUOcATwbmVLWdGoH//PB8mnKqScAhsD0kYP3j/Yt5LPQe2KvcXmGvRHcDnpxfL2zOYJ1mFwrryWTz0advv1Ut4CJgf5uhDuDj5eUcAUoahrdY/56ebRWeraTjMt/00Sh3UDtjgHtQNHwcRGOC98BJEAEymycmYcWwOprTgcB6VZ5JK5TAJ+fXGLBm3FDAmn6oPPjR4rKCAoJCal2eAiQp2x0vxTPB3ALO2CRkwmDy5WohzBDwSEFKRwPbknEggCPB/imwrycgxX2NzoMCHhPkDwqYMr9tRcP5qNrMZHkVnOjRMWwLCcr8ohBVb1OMjxLwGCvjTikrsBOiA6fNyCrm8V1rP93iVPpwaE+gO0SsWmPiXB+jikdf6SizrT5qKasx5j8ABbHpFTx+vFXp9EnYQmLx02h1QTTrl6eDqxLnGjporxl3NL3agEvXdT0WmEost648sQOYAeJS9Q7bfUVoMGnjo4AZdUMQku50McDcMWcBPvr0SzbTAFDfvJqwLzgxwATnCgnp4wDl6Aa+Ax283gghmj+vj7feE2KBBRMW3FzOpLOADl0Isb5587h/U4gGvkt5v60Z1VLG8BhYjbzRwyQZemwAd6cCR5/XFWLYZRIMpX39AR0tjaGGiGzLVyhse5C9RKC6ai42ppWPKiBagOvaYk8lO7DajerabOZP46Lby5wKjw1HCRx7p9sVMOWGzb/vA1hwiWc6jm3MvQDTogQkiqIhJV0nBQBTU+3okKCFDy9WwferkHjtxib7t3xIUQtHxnIwtx4mpg26/HfwVNVDb4oI9RHmx5WGelRVlrtiw43zboCLaxv46AZeB3IlTkwouebTr1y2NjSpHz68WNFjHvupy3q8TFn3Hos2IAk4Ju5dCo8B3wP7VPr/FGaKiG+T+v+TQqIrOqMTL1VdWV1DdmcbO8KXBz6esmYWYKPwDL5b5FA1a0hwapHiom0r/cKaoqr+27/XcrS5UwSMbQAAAABJRU5ErkJggg==)](https://deepwiki.com/miurla/morphic) [![GitHub stars](https://img.shields.io/github/stars/miurla/morphic?style=flat&colorA=000000&colorB=000000)](https://github.com/miurla/morphic/stargazers) [![GitHub forks](https://img.shields.io/github/forks/miurla/morphic?style=flat&colorA=000000&colorB=000000)](https://github.com/miurla/morphic/network/members)
+![Scout home, dark](docs/media/home-dark.png)
 
-<a href="https://vercel.com/oss">
-  <img alt="Vercel OSS Program" src="https://vercel.com/oss/program-badge.svg" />
-</a>
+| Answer with source orbit | Sentence badges and summary | Compare two models |
+| --- | --- | --- |
+| ![Answer with the cited sources as an orbit](docs/media/answer-orbit.png) | ![Answer text with a source-check badge after each sentence](docs/media/answer-badges.png) | ![Two models answering the same question side by side](docs/media/compare.png) |
 
-<br />
-<br />
+Light mode and a 400 px phone width: [home-light.png](docs/media/home-light.png), [home-mobile-400.png](docs/media/home-mobile-400.png).
 
-<a href="https://trendshift.io/repositories/9207" target="_blank"><img src="https://trendshift.io/api/badge/repositories/9207" alt="miurla%2Fmorphic | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
+## What it does
 
-<img src="./public/screenshot-2026-06-10.png" />
+- **Answers with citations.** A tool-calling research agent searches with
+  Tavily and writes an answer with `[1](#S3)` citations after each sentence.
+- **Source orbit.** The cited sources sit on rings around the answer. A node
+  fills with amber once the source check confirms it backs the sentences that
+  cite it, and turns red if it does not.
+- **Source check.** After the answer streams, each sentence gets a badge:
+  backed, partly backed, not backed, or no source cited. A one-line summary
+  says how many sentences are backed.
+- **Compare.** One search, two models. Both read the same results, so the
+  difference you see comes from the model. Each side shows time to first token,
+  total time and its own source check.
+- **Free to run.** Gemini by default; Groq and OpenRouter `:free` models switch
+  on when their keys are present. Tavily free tier for search. No database is
+  needed: guests chat without history.
 
-</div>
+## Built on Morphic: what I added
 
-## Features
+Scout starts from [miurla/morphic](https://github.com/miurla/morphic)
+(Apache-2.0), imported unchanged in the first commit at
+`426cb52924484778bb4c6d0c7e552c9182353367`. Morphic supplies the chat UI, the
+research agent, search providers, citation rendering and the Next.js app.
 
-- AI-powered search with grounded, cited answers
-- Generative UI — answers render rich inline components (source-credited images, grids, headings) live from a streamed JSON spec, beyond plain markdown
-- Search modes: Quick and Adaptive
-- Model selector with dynamic provider detection (OpenAI, Anthropic, Google, Ollama, Vercel AI Gateway, OpenAI-compatible providers)
-- Multiple search providers (Tavily, SearXNG, Brave, Exa)
-- Chat history stored in PostgreSQL
-- Share search results with unique URLs
-- File upload support
-- User authentication with built-in accounts (Better Auth) or Supabase Auth
-- Guest mode for anonymous usage
-- Docker deployment ready
+Added or changed in this repo:
 
-## Installation
+| Area | Change | Where |
+| --- | --- | --- |
+| Source check | Sentence splitter that pairs each sentence with the citations after it; one batched LLM-judge call per answer; inline badges and summary | `lib/source-check/`, `app/api/source-check/`, `components/source-check.tsx` |
+| Source orbit | SVG constellation of cited sources, coloured by verdict; slow rotation that stops for reduced motion and on hover or focus | `components/source-orbit.tsx`, `app/globals.css` |
+| Compare | Single-pass answer (one search, one model call) streamed for two models as NDJSON; side-by-side page | `lib/answer/single-pass.ts`, `app/api/compare/`, `app/compare/`, `components/compare-client.tsx` |
+| Free models | Groq and OpenRouter as OpenAI-compatible providers; OpenRouter list filtered to `:free` models with tool support; Gemini list filtered to the Flash family; Gemini Flash default | `lib/utils/registry.ts`, `lib/models/fetch-models.ts`, `lib/config/default-model.ts` |
+| Guest cap | 20 questions per IP per day, always on; Upstash Redis when configured, in-memory otherwise | `lib/rate-limit/guest-limit.ts` |
+| Citation repair | Models drift into `[cite: S2]`, `[S1 S2]`, `[---](#S3)` or `[1](#S1, #S4)`; these are rewritten to real citations before rendering and checking | `lib/utils/citation.ts` |
+| Tracing | Langfuse on only when its keys exist, otherwise a silent no-op; accepts `LANGFUSE_HOST` | `instrumentation.ts`, `lib/utils/telemetry.ts` |
+| Brand and UI | "Mission control" theme: slate with one amber signal colour, Archivo in expanded and normal widths, new mark, landing hero, real light mode | `app/globals.css`, `app/layout.tsx`, `components/scout-hero.tsx`, `components/header.tsx` |
+| Eval | 30 questions, live search, support rate and TTFT, judge calibration on planted claims | `evals/run-source-check.ts`, `evals/datasets/` |
+| CI | Kept Morphic's lint, typecheck, format, test and build job; replaced the eval workflow; removed upstream Docker publishing and release jobs | `.github/workflows/` |
 
-### Docker (Recommended)
+## Why an LLM judge, not embedding similarity
 
-The quickest way to run Morphic locally:
+Embedding similarity measures whether two texts are about the same thing.
+Source check needs to know whether the source *says* the sentence. A sentence
+claiming "completed in 1999" scores close to a source saying "completed in
+1889", because the topic matches. A judge model reading both catches the wrong
+year.
 
-```bash
-docker pull ghcr.io/miurla/morphic:latest
+To keep it cheap, Scout sends one request per answer: every cited sentence
+with the text of its own sources, and asks for a JSON list of verdicts
+(`supported`, `partial`, `unsupported`). Sentences with no citation are marked
+without calling the model. The judge is told the source text is untrusted and
+must not be followed as instructions. The default judge is
+`google:gemini-3.1-flash-lite`; set `SOURCE_CHECK_MODEL` to change it.
+
+The eval starts with a calibration step: eight planted claims (four true, four
+with a wrong year, place or number) checked against a short source. The judge
+got all eight right in the run below, so the 0% "not backed" rate on real
+answers is not the judge being unable to say no.
+
+## Eval results
+
+`bun run eval:source-check` answers 30 questions across science, history,
+finance, tech, health, sports, law and how-to topics
+(`evals/datasets/scout-questions.json`). Each question runs a live Tavily
+search (6 results), one streamed answer, and one judge call. Measured on
+2026-12-29 from Windows against the free Gemini API:
+
+| Metric | Value |
+| --- | --- |
+| Answer model | `google:gemini-2.5-flash` |
+| Judge model | `google:gemini-3.1-flash-lite` |
+| Judge calibration (planted claims judged right) | 8 / 8 |
+| Questions answered | 30 / 30 |
+| Answer sentences checked | 179 |
+| Backed by the cited source | 84.9% |
+| Partly backed | 3.4% |
+| Not backed | 0.0% |
+| No citation | 11.7% |
+| Backed, among sentences that cite a source | 96.2% |
+| Time to first token, median | 3306 ms |
+| Time to first token, p90 | 6848 ms |
+
+How to read this:
+
+- The eval measures the single-pass pipeline that Compare uses (one search, one
+  model call), so TTFT is the model's own latency after search, not the
+  multi-step agent's.
+- "No citation" is mostly short framing lines ("The process follows these
+  steps:") that carry no fact; the splitter counts any sentence of four or more words.
+- The first run of this eval scored 65.8% backed: Gemini often ignored the
+  citation format and wrote `[label S2]` or `[---](#S3)`. Rewording the
+  context block and adding the repair step in `lib/utils/citation.ts` fixed
+  that. Raw rows, including each answer, are in `evals/results/source-check.json`.
+- Free-tier latency varies a lot by hour. Gemini returned 503 "high demand" on
+  some calls during testing; the eval retries once.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  U[Browser] -->|question| CHAT[/api/chat/]
+  CHAT --> CAP{Guest cap<br/>20 per IP per day}
+  CAP --> AG[Research agent<br/>AI SDK tool loop]
+  AG -->|search tool| TV[(Tavily)]
+  AG -->|stream| LLM[Gemini / Groq / OpenRouter free]
+  AG -->|UI message stream| U
+  U -->|sentences + cited source text| SC[/api/source-check/]
+  SC --> J[Judge model<br/>one batched call]
+  J -->|verdict per sentence| U
+  U -->|question + 2 models| CMP[/api/compare/]
+  CMP --> TV
+  CMP -->|two parallel streams, NDJSON| U
+  AG -.spans.-> LF[(Langfuse, when keys set)]
+  SC -.spans.-> LF
+  CMP -.spans.-> LF
 ```
 
-Then set up with Docker Compose:
+The browser renders the answer, builds the sentence list from the answer and
+the search results it already holds, and calls `/api/source-check` once the
+stream ends. The orbit and badges are drawn from those verdicts.
 
-1. Clone the repository and configure environment:
+## Run locally
+
+Needs Bun (the repo keeps Morphic's `bun.lock`) and free keys for Gemini and
+Tavily. Put these in a `.env.local` file in the repo root:
 
 ```bash
-git clone https://github.com/miurla/morphic.git
-cd morphic
-cp .env.local.example .env.local
+ENABLE_GUEST_CHAT=true
+GOOGLE_GENERATIVE_AI_API_KEY=   # aistudio.google.com, free
+TAVILY_API_KEY=                 # app.tavily.com, 1,000 searches per month free
+# optional
+GROQ_API_KEY=
+OPENROUTER_API_KEY=
+LANGFUSE_PUBLIC_KEY=
+LANGFUSE_SECRET_KEY=
+LANGFUSE_BASE_URL=https://cloud.langfuse.com
 ```
 
-2. Edit `.env.local` and set at least one AI provider API key:
+Then:
 
 ```bash
-OPENAI_API_KEY=your_openai_key
-```
-
-See [supported providers](./docs/CONFIGURATION.md#supported-providers) for other options (Anthropic, Google, Ollama, Vercel AI Gateway, OpenAI-compatible providers).
-
-3. Start all services:
-
-```bash
-docker compose up -d
-```
-
-4. Visit http://localhost:3000 and select your model from the model selector.
-
-Docker Compose starts PostgreSQL, Redis, SearXNG, and Morphic automatically. No additional search API key is needed — SearXNG is included.
-
-See the [Docker Guide](./docs/DOCKER.md) for more options including building from source and file upload configuration.
-
-### Local Development
-
-1. Clone and install:
-
-```bash
-git clone https://github.com/miurla/morphic.git
-cd morphic
 bun install
+bun dev -p 3101                              # http://localhost:3101
+bun run test                                 # unit tests (Vitest)
+bun run eval:source-check -- --limit 5       # quick eval slice
 ```
 
-2. Configure environment:
+No database is required: without `DATABASE_URL`, everyone is a guest and chats
+are not saved. Morphic's sign-in, history and sharing still work if you add
+Postgres and an auth provider (see `docs/CONFIGURATION.md`).
 
-```bash
-cp .env.local.example .env.local
-```
+## Free-tier deploy notes and limits
 
-Edit `.env.local` and set your API keys:
-
-```bash
-OPENAI_API_KEY=your_openai_key
-TAVILY_API_KEY=your_tavily_key
-```
-
-To enable chat history, authentication, file upload, and other features, see [CONFIGURATION.md](./docs/CONFIGURATION.md).
-
-For what a self-hosted instance sends outbound, and what is off by default, see [PRIVACY.md](./docs/PRIVACY.md).
-
-3. Start the dev server:
-
-```bash
-bun dev
-```
-
-Visit http://localhost:3000.
-
-## Deploy
-
-### Vercel
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fmiurla%2Fmorphic&env=OPENAI_API_KEY,TAVILY_API_KEY,ENABLE_AUTH)
-
-## Contributing
-
-We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for details on how to get started, including local development setup.
+- **Hosting:** Vercel Hobby. See [DEPLOY.md](DEPLOY.md) for the exact commands.
+- **Gemini free tier:** each model has its own small daily request quota, and
+  the quota is per Google project. When one model runs dry, pick another in the
+  model menu, or set `SCOUT_DEFAULT_MODEL` (for example
+  `google:gemini-3.1-flash-lite`) and redeploy.
+- **Tavily free tier:** 1,000 searches per month. The research agent may search
+  more than once per question.
+- **Guest cap:** 20 questions per IP per day. Without Upstash Redis
+  (`UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`) the count lives in each
+  serverless instance's memory, so it is a soft cap.
+- **Source check cap:** 60 checks per IP per day (three times the question cap).
+- **Not on the live demo:** saved history and sign-in, because both need a
+  database and an auth provider.
 
 ## License
 
-This project is licensed under the Apache License 2.0 - see the [LICENSE](LICENSE) file for details.
+Apache-2.0, same as Morphic. See [LICENSE](LICENSE). Scout is not affiliated
+with Morphic or its author.

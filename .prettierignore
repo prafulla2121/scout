@@ -37,4 +37,7 @@ tmp/
 temp/
 
 # Database
-lib/db/migrations/evals/results/
+lib/db/migrations/
+
+# Scout eval output (machine written)
+evals/results/

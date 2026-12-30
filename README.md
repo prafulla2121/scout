@@ -8,8 +8,8 @@ so you can see which parts of an answer the web actually backs.
 
 ![Scout home, dark](docs/media/home-dark.png)
 
-| Answer with source orbit | Sentence badges and summary | Compare two models |
-| --- | --- | --- |
+| Answer with source orbit                                                  | Sentence badges and summary                                                                | Compare two models                                                             |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
 | ![Answer with the cited sources as an orbit](docs/media/answer-orbit.png) | ![Answer text with a source-check badge after each sentence](docs/media/answer-badges.png) | ![Two models answering the same question side by side](docs/media/compare.png) |
 
 Light mode and a 400 px phone width: [home-light.png](docs/media/home-light.png), [home-mobile-400.png](docs/media/home-mobile-400.png).
@@ -40,23 +40,23 @@ research agent, search providers, citation rendering and the Next.js app.
 
 Added or changed in this repo:
 
-| Area | Change | Where |
-| --- | --- | --- |
-| Source check | Sentence splitter that pairs each sentence with the citations after it; one batched LLM-judge call per answer; inline badges and summary | `lib/source-check/`, `app/api/source-check/`, `components/source-check.tsx` |
-| Source orbit | SVG constellation of cited sources, coloured by verdict; slow rotation that stops for reduced motion and on hover or focus | `components/source-orbit.tsx`, `app/globals.css` |
-| Compare | Single-pass answer (one search, one model call) streamed for two models as NDJSON; side-by-side page | `lib/answer/single-pass.ts`, `app/api/compare/`, `app/compare/`, `components/compare-client.tsx` |
-| Free models | Groq and OpenRouter as OpenAI-compatible providers; OpenRouter list filtered to `:free` models with tool support; Gemini list filtered to the Flash family; Gemini Flash default | `lib/utils/registry.ts`, `lib/models/fetch-models.ts`, `lib/config/default-model.ts` |
-| Guest cap | 20 questions per IP per day, always on; Upstash Redis when configured, in-memory otherwise | `lib/rate-limit/guest-limit.ts` |
-| Citation repair | Models drift into `[cite: S2]`, `[S1 S2]`, `[---](#S3)` or `[1](#S1, #S4)`; these are rewritten to real citations before rendering and checking | `lib/utils/citation.ts` |
-| Tracing | Langfuse on only when its keys exist, otherwise a silent no-op; accepts `LANGFUSE_HOST` | `instrumentation.ts`, `lib/utils/telemetry.ts` |
-| Brand and UI | "Mission control" theme: slate with one amber signal colour, Archivo in expanded and normal widths, new mark, landing hero, real light mode | `app/globals.css`, `app/layout.tsx`, `components/scout-hero.tsx`, `components/header.tsx` |
-| Eval | 30 questions, live search, support rate and TTFT, judge calibration on planted claims | `evals/run-source-check.ts`, `evals/datasets/` |
-| CI | Kept Morphic's lint, typecheck, format, test and build job; replaced the eval workflow; removed upstream Docker publishing and release jobs | `.github/workflows/` |
+| Area            | Change                                                                                                                                                                           | Where                                                                                            |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Source check    | Sentence splitter that pairs each sentence with the citations after it; one batched LLM-judge call per answer; inline badges and summary                                         | `lib/source-check/`, `app/api/source-check/`, `components/source-check.tsx`                      |
+| Source orbit    | SVG constellation of cited sources, coloured by verdict; slow rotation that stops for reduced motion and on hover or focus                                                       | `components/source-orbit.tsx`, `app/globals.css`                                                 |
+| Compare         | Single-pass answer (one search, one model call) streamed for two models as NDJSON; side-by-side page                                                                             | `lib/answer/single-pass.ts`, `app/api/compare/`, `app/compare/`, `components/compare-client.tsx` |
+| Free models     | Groq and OpenRouter as OpenAI-compatible providers; OpenRouter list filtered to `:free` models with tool support; Gemini list filtered to the Flash family; Gemini Flash default | `lib/utils/registry.ts`, `lib/models/fetch-models.ts`, `lib/config/default-model.ts`             |
+| Guest cap       | 20 questions per IP per day, always on; Upstash Redis when configured, in-memory otherwise                                                                                       | `lib/rate-limit/guest-limit.ts`                                                                  |
+| Citation repair | Models drift into `[cite: S2]`, `[S1 S2]`, `[---](#S3)` or `[1](#S1, #S4)`; these are rewritten to real citations before rendering and checking                                  | `lib/utils/citation.ts`                                                                          |
+| Tracing         | Langfuse on only when its keys exist, otherwise a silent no-op; accepts `LANGFUSE_HOST`                                                                                          | `instrumentation.ts`, `lib/utils/telemetry.ts`                                                   |
+| Brand and UI    | "Mission control" theme: slate with one amber signal colour, Archivo in expanded and normal widths, new mark, landing hero, real light mode                                      | `app/globals.css`, `app/layout.tsx`, `components/scout-hero.tsx`, `components/header.tsx`        |
+| Eval            | 30 questions, live search, support rate and TTFT, judge calibration on planted claims                                                                                            | `evals/run-source-check.ts`, `evals/datasets/`                                                   |
+| CI              | Kept Morphic's lint, typecheck, format, test and build job; replaced the eval workflow; removed upstream Docker publishing and release jobs                                      | `.github/workflows/`                                                                             |
 
 ## Why an LLM judge, not embedding similarity
 
 Embedding similarity measures whether two texts are about the same thing.
-Source check needs to know whether the source *says* the sentence. A sentence
+Source check needs to know whether the source _says_ the sentence. A sentence
 claiming "completed in 1999" scores close to a source saying "completed in
 1889", because the topic matches. A judge model reading both catches the wrong
 year.
@@ -81,20 +81,20 @@ finance, tech, health, sports, law and how-to topics
 search (6 results), one streamed answer, and one judge call. Measured on
 2026-12-29 from Windows against the free Gemini API:
 
-| Metric | Value |
-| --- | --- |
-| Answer model | `google:gemini-2.5-flash` |
-| Judge model | `google:gemini-3.1-flash-lite` |
-| Judge calibration (planted claims judged right) | 8 / 8 |
-| Questions answered | 30 / 30 |
-| Answer sentences checked | 179 |
-| Backed by the cited source | 84.9% |
-| Partly backed | 3.4% |
-| Not backed | 0.0% |
-| No citation | 11.7% |
-| Backed, among sentences that cite a source | 96.2% |
-| Time to first token, median | 3306 ms |
-| Time to first token, p90 | 6848 ms |
+| Metric                                          | Value                          |
+| ----------------------------------------------- | ------------------------------ |
+| Answer model                                    | `google:gemini-2.5-flash`      |
+| Judge model                                     | `google:gemini-3.1-flash-lite` |
+| Judge calibration (planted claims judged right) | 8 / 8                          |
+| Questions answered                              | 30 / 30                        |
+| Answer sentences checked                        | 179                            |
+| Backed by the cited source                      | 84.9%                          |
+| Partly backed                                   | 3.4%                           |
+| Not backed                                      | 0.0%                           |
+| No citation                                     | 11.7%                          |
+| Backed, among sentences that cite a source      | 96.2%                          |
+| Time to first token, median                     | 3306 ms                        |
+| Time to first token, p90                        | 6848 ms                        |
 
 How to read this:
 

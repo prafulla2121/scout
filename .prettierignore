@@ -37,4 +37,4 @@ tmp/
 temp/
 
 # Database
-lib/db/migrations/
+lib/db/migrations/evals/results/

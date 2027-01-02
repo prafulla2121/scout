@@ -77,7 +77,7 @@ describe('AppSidebar version footer', () => {
   })
 
   test('hides the version footer on the cloud deployment', () => {
-    vi.stubEnv('MORPHIC_CLOUD_DEPLOYMENT', 'true')
+    vi.stubEnv('SCOUT_CLOUD_DEPLOYMENT', 'true')
     renderSidebar()
 
     expect(screen.queryByText('Version footer')).not.toBeInTheDocument()

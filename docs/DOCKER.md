@@ -2,12 +2,12 @@
 
 ## Quick Start
 
-### Using Prebuilt Image (Recommended)
+### Using Docker Compose
 
-1. Pull the latest image:
+1. Build the image:
 
 ```bash
-docker pull ghcr.io/miurla/morphic:latest
+docker compose build
 ```
 
 2. Configure environment:
@@ -45,11 +45,11 @@ docker compose up -d --build
 - **PostgreSQL 17** - Database with automatic migrations
 - **Redis** - SearXNG search caching
 - **SearXNG** - Self-hosted search engine (no external search API key needed)
-- **Morphic** - The application
+- **Scout** - The application
 
 ## Model Selection
 
-In Docker mode, Morphic dynamically detects available AI providers based on your API keys and displays a model selector in the UI. No configuration files to edit — just set your API key and pick your model.
+In Docker mode, Scout dynamically detects available AI providers based on your API keys and displays a model selector in the UI. No configuration files to edit — just set your API key and pick your model.
 
 ## Built-in Defaults
 
@@ -59,7 +59,7 @@ Docker Compose automatically sets these for you:
 - `SEARCH_API=searxng`
 - `SEARXNG_API_URL=http://searxng:8080`
 - `LOCAL_REDIS_URL=redis://redis:6379`
-- `MORPHIC_CLOUD_DEPLOYMENT=false`
+- `SCOUT_CLOUD_DEPLOYMENT=false`
 
 Values in `docker-compose.yaml` take precedence over `.env.local`. To override a default:
 
@@ -77,7 +77,7 @@ Required environment variables:
 - One of: `R2_ACCOUNT_ID` (Cloudflare R2) or `S3_ENDPOINT` (generic S3-compatible)
 - `R2_BUCKET_NAME`
 
-`S3_ENDPOINT` must be reachable from the browser. If the Morphic container cannot reach it, also set `S3_INTERNAL_ENDPOINT` to an address it can reach, such as `http://s3:9001`.
+`S3_ENDPOINT` must be reachable from the browser. If the Scout container cannot reach it, also set `S3_INTERNAL_ENDPOINT` to an address it can reach, such as `http://s3:9001`.
 
 If these are not set, upload is disabled.
 
@@ -86,9 +86,9 @@ If these are not set, upload is disabled.
 Customize database credentials in `.env.local`:
 
 ```bash
-POSTGRES_USER=morphic      # Default: morphic
-POSTGRES_PASSWORD=morphic  # Default: morphic
-POSTGRES_DB=morphic        # Default: morphic
+POSTGRES_USER=scout      # Default: scout
+POSTGRES_PASSWORD=scout  # Default: scout
+POSTGRES_DB=scout        # Default: scout
 POSTGRES_PORT=5432         # Default: 5432
 ```
 
@@ -148,8 +148,8 @@ docker compose down
 docker compose down -v
 
 # View logs
-docker compose logs -f morphic
+docker compose logs -f scout
 
 # Rebuild the image
-docker compose build morphic
+docker compose build scout
 ```

@@ -31,16 +31,9 @@ Light mode and a 400 px phone width: [home-light.png](docs/media/home-light.png)
   on when their keys are present. Tavily free tier for search. No database is
   needed: guests chat without history.
 
-## Built on Morphic: what I added
+## What's inside
 
-Scout starts from [miurla/morphic](https://github.com/miurla/morphic)
-(Apache-2.0), imported unchanged in the first commit at
-`426cb52924484778bb4c6d0c7e552c9182353367`. Morphic supplies the chat UI, the
-research agent, search providers, citation rendering and the Next.js app.
-
-Added or changed in this repo:
-
-| Area            | Change                                                                                                                                                                           | Where                                                                                            |
+| Area            | How it works                                                                                                                                                                     | Where                                                                                            |
 | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | Source check    | Sentence splitter that pairs each sentence with the citations after it; one batched LLM-judge call per answer; inline badges and summary                                         | `lib/source-check/`, `app/api/source-check/`, `components/source-check.tsx`                      |
 | Source orbit    | SVG constellation of cited sources, coloured by verdict; slow rotation that stops for reduced motion and on hover or focus                                                       | `components/source-orbit.tsx`, `app/globals.css`                                                 |
@@ -51,7 +44,7 @@ Added or changed in this repo:
 | Tracing         | Langfuse on only when its keys exist, otherwise a silent no-op; accepts `LANGFUSE_HOST`                                                                                          | `instrumentation.ts`, `lib/utils/telemetry.ts`                                                   |
 | Brand and UI    | "Mission control" theme: slate with one amber signal colour, Archivo in expanded and normal widths, new mark, landing hero, real light mode                                      | `app/globals.css`, `app/layout.tsx`, `components/scout-hero.tsx`, `components/header.tsx`        |
 | Eval            | 30 questions, live search, support rate and TTFT, judge calibration on planted claims                                                                                            | `evals/run-source-check.ts`, `evals/datasets/`                                                   |
-| CI              | Kept Morphic's lint, typecheck, format, test and build job; replaced the eval workflow; removed upstream Docker publishing and release jobs                                      | `.github/workflows/`                                                                             |
+| CI              | Lint, typecheck, format, test and build on every push; a separate eval workflow                                                                                                  | `.github/workflows/`                                                                             |
 
 ## Why an LLM judge, not embedding similarity
 
@@ -137,7 +130,7 @@ stream ends. The orbit and badges are drawn from those verdicts.
 
 ## Run locally
 
-Needs Bun (the repo keeps Morphic's `bun.lock`) and free keys for Gemini and
+Needs Bun and free keys for Gemini and
 Tavily. Put these in a `.env.local` file in the repo root:
 
 ```bash
@@ -162,7 +155,7 @@ bun run eval:source-check -- --limit 5       # quick eval slice
 ```
 
 No database is required: without `DATABASE_URL`, everyone is a guest and chats
-are not saved. Morphic's sign-in, history and sharing still work if you add
+are not saved. Sign-in, history and sharing work if you add
 Postgres and an auth provider (see `docs/CONFIGURATION.md`).
 
 ## Free-tier deploy notes and limits
@@ -183,5 +176,4 @@ Postgres and an auth provider (see `docs/CONFIGURATION.md`).
 
 ## License
 
-Apache-2.0, same as Morphic. See [LICENSE](LICENSE). Scout is not affiliated
-with Morphic or its author.
+Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

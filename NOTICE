@@ -1,0 +1,7 @@
+Scout
+Copyright 2026 Prafulla Purohit
+
+This product includes software from third parties, used under the Apache License 2.0:
+  - miurla/morphic, Copyright 2024 Yoshiki Miura
+    https://github.com/miurla/morphic (commit 426cb52)
+Files from that project have been modified. See LICENSE.

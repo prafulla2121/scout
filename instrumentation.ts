@@ -19,7 +19,7 @@ let telemetryRegistered = false
 
 export async function register() {
   registerOTel({
-    serviceName: 'morphic-ai-search',
+    serviceName: 'scout-ai-search',
     // No Langfuse keys: register nothing, so tracing is a silent no-op.
     spanProcessors: isTracingEnabled() ? [langfuseSpanProcessor] : []
   })

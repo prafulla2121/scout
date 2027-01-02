@@ -11,11 +11,6 @@ const externalLinks = [
     name: 'Scout on GitHub',
     href: 'https://github.com/prafulla2121/scout',
     icon: <SiGithub className="size-4" />
-  },
-  {
-    name: 'Built on Morphic',
-    href: 'https://github.com/miurla/morphic',
-    icon: <SiGithub className="size-4" />
   }
 ]
 

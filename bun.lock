@@ -3,7 +3,7 @@
   "configVersion": 0,
   "workspaces": {
     "": {
-      "name": "morphic",
+      "name": "scout",
       "dependencies": {
         "@ai-sdk/anthropic": "^4.0.87",
         "@ai-sdk/gateway": "^4.0.125",

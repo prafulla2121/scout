@@ -8,88 +8,88 @@ describe('parseVersionCheckConfig', () => {
       name: 'defaults when nothing is set',
       env: {},
       expected: {
-        repo: 'miurla/morphic',
+        repo: 'prafulla2121/scout',
         ttlSeconds: 86400,
         disabled: false
       }
     },
     {
       name: 'repo override',
-      env: { MORPHIC_UPDATE_CHECK_REPO: 'acme/morphic' },
+      env: { SCOUT_UPDATE_CHECK_REPO: 'acme/scout' },
       expected: {
-        repo: 'acme/morphic',
+        repo: 'acme/scout',
         ttlSeconds: 86400,
         disabled: false
       }
     },
     {
       name: 'ttl override',
-      env: { MORPHIC_UPDATE_CHECK_TTL_SECONDS: '3600' },
+      env: { SCOUT_UPDATE_CHECK_TTL_SECONDS: '3600' },
       expected: {
-        repo: 'miurla/morphic',
+        repo: 'prafulla2121/scout',
         ttlSeconds: 3600,
         disabled: false
       }
     },
     {
       name: 'ttl below floor clamps to 300',
-      env: { MORPHIC_UPDATE_CHECK_TTL_SECONDS: '10' },
+      env: { SCOUT_UPDATE_CHECK_TTL_SECONDS: '10' },
       expected: {
-        repo: 'miurla/morphic',
+        repo: 'prafulla2121/scout',
         ttlSeconds: 300,
         disabled: false
       }
     },
     {
       name: 'ttl at the floor stays at 300',
-      env: { MORPHIC_UPDATE_CHECK_TTL_SECONDS: '300' },
+      env: { SCOUT_UPDATE_CHECK_TTL_SECONDS: '300' },
       expected: {
-        repo: 'miurla/morphic',
+        repo: 'prafulla2121/scout',
         ttlSeconds: 300,
         disabled: false
       }
     },
     {
       name: 'non-numeric ttl falls back to the default',
-      env: { MORPHIC_UPDATE_CHECK_TTL_SECONDS: 'banana' },
+      env: { SCOUT_UPDATE_CHECK_TTL_SECONDS: 'banana' },
       expected: {
-        repo: 'miurla/morphic',
+        repo: 'prafulla2121/scout',
         ttlSeconds: 86400,
         disabled: false
       }
     },
     {
       name: 'empty ttl falls back to the default',
-      env: { MORPHIC_UPDATE_CHECK_TTL_SECONDS: '' },
+      env: { SCOUT_UPDATE_CHECK_TTL_SECONDS: '' },
       expected: {
-        repo: 'miurla/morphic',
+        repo: 'prafulla2121/scout',
         ttlSeconds: 86400,
         disabled: false
       }
     },
     {
       name: 'fractional ttl is truncated',
-      env: { MORPHIC_UPDATE_CHECK_TTL_SECONDS: '3600.9' },
+      env: { SCOUT_UPDATE_CHECK_TTL_SECONDS: '3600.9' },
       expected: {
-        repo: 'miurla/morphic',
+        repo: 'prafulla2121/scout',
         ttlSeconds: 3600,
         disabled: false
       }
     },
     {
       name: 'disabled flag',
-      env: { MORPHIC_UPDATE_CHECK_DISABLED: 'true' },
+      env: { SCOUT_UPDATE_CHECK_DISABLED: 'true' },
       expected: {
-        repo: 'miurla/morphic',
+        repo: 'prafulla2121/scout',
         ttlSeconds: 86400,
         disabled: true
       }
     },
     {
       name: 'disabled only matches the literal true',
-      env: { MORPHIC_UPDATE_CHECK_DISABLED: 'yes' },
+      env: { SCOUT_UPDATE_CHECK_DISABLED: 'yes' },
       expected: {
-        repo: 'miurla/morphic',
+        repo: 'prafulla2121/scout',
         ttlSeconds: 86400,
         disabled: false
       }
@@ -101,24 +101,24 @@ describe('parseVersionCheckConfig', () => {
   test('valid repo variants pass through', () => {
     expect(
       parseVersionCheckConfig({
-        MORPHIC_UPDATE_CHECK_REPO: 'acme-foundation/morphic.rs'
+        SCOUT_UPDATE_CHECK_REPO: 'acme-foundation/scout.rs'
       }).repo
-    ).toBe('acme-foundation/morphic.rs')
+    ).toBe('acme-foundation/scout.rs')
   })
 
   test('invalid repo values fall back to the default with a warning', () => {
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
     const invalid = [
-      'https://github.com/acme/morphic',
-      'acme/morphic/',
-      'acme/morphic/extra',
+      'https://github.com/acme/scout',
+      'acme/scout/',
+      'acme/scout/extra',
       'not a repo',
       'acme'
     ]
     for (const repo of invalid) {
       expect(
-        parseVersionCheckConfig({ MORPHIC_UPDATE_CHECK_REPO: repo }).repo
-      ).toBe('miurla/morphic')
+        parseVersionCheckConfig({ SCOUT_UPDATE_CHECK_REPO: repo }).repo
+      ).toBe('prafulla2121/scout')
     }
     expect(warnSpy).toHaveBeenCalledTimes(invalid.length)
 

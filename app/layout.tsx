@@ -87,7 +87,7 @@ export default async function RootLayout({
   )
 
   const userId = user?.id ?? (await getCurrentUserId())
-  const isCloudDeployment = process.env.MORPHIC_CLOUD_DEPLOYMENT === 'true'
+  const isCloudDeployment = process.env.SCOUT_CLOUD_DEPLOYMENT === 'true'
   const usageBudgetEnabled = Boolean(
     user &&
       isCloudDeployment &&

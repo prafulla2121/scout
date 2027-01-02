@@ -47,7 +47,7 @@ describe('instrumentation', () => {
     await register()
 
     expect(registerOTel).toHaveBeenCalledWith({
-      serviceName: 'morphic-ai-search',
+      serviceName: 'scout-ai-search',
       spanProcessors: [langfuseSpanProcessor]
     })
   })

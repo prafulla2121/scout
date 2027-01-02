@@ -53,9 +53,9 @@ async function sendInvitationEmail(params: {
 }): Promise<void> {
   await sendSmtpMail({
     to: params.to,
-    subject: 'You are invited to Morphic',
-    text: `${params.invitedByName} invited you to Morphic. Accept the invitation: ${params.inviteLink}`,
-    html: `<p>${escapeHtml(params.invitedByName)} invited you to Morphic.</p><p><a href="${escapeHtml(params.inviteLink)}">Accept the invitation</a></p>`
+    subject: 'You are invited to Scout',
+    text: `${params.invitedByName} invited you to Scout. Accept the invitation: ${params.inviteLink}`,
+    html: `<p>${escapeHtml(params.invitedByName)} invited you to Scout.</p><p><a href="${escapeHtml(params.inviteLink)}">Accept the invitation</a></p>`
   })
 }
 
